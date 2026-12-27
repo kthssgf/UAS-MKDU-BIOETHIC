@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UAS MKDU Bioetik — 100 Soal Interaktif (A–E)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #1d4ed8;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --border: #cbd5e1;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 24px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 22px auto 60px;
+      padding: 0 16px;
+    }
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select, input[type="search"], button {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    input[type="search"] { min-width: 210px; }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-danger {
+      background: #fff;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+    .progress-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .progress-bar-bg {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #2563eb);
+      transition: width 0.25s ease;
+    }
+    .q-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+      background: var(--card);
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .q-dot {
+      width: 34px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0;
+    }
+    .q-dot.answered-ok { background: var(--ok-bg); border-color: var(--ok-border); color: #065f46; }
+    .q-dot.answered-bad { background: var(--bad-bg); border-color: var(--bad-border); color: #991b1b; }
+    .q-dot.active { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #1e40af;
+    }
+    .badge-src {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .q-text {
+      font-size: 1.03rem;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+    .options {
+      display: grid;
+      gap: 9px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 500;
+    }
+    .opt-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .opt-key {
+      font-weight: 700;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+    }
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: #064e3b;
+    }
+    .opt-btn.correct .opt-key { background: var(--ok-border); color: #fff; }
+    .opt-btn.incorrect {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: #7f1d1d;
+    }
+    .opt-btn.incorrect .opt-key { background: var(--bad-border); color: #fff; }
+    .reasoning-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      display: none;
+    }
+    .reasoning-box.show { display: block; }
+    .reasoning-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+    }
+    .opt-reason {
+      font-size: 0.88rem;
+      margin: 5px 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .opt-reason.is-ok { background: var(--ok-bg); border: 1px solid #a7f3d0; }
+    .opt-reason.is-no { background: #fff; border: 1px solid #e2e8f0; }
+    .q-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .hint-text {
+      margin-top: 8px;
+      font-size: 0.87rem;
+      color: #92400e;
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+    .hint-text.show { display: block; }
+    .summary-modal {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .summary-modal.show { display: block; }
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .src-ref {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>UAS MKDU Bioetik — 100 Soal Interaktif (A–E)</h1>
+        <p>Berbasis seluruh materi PPT gabungan: Keragaman Budaya, Human Enhancement, Forensik &amp; Medikolegal, Epistemik Forensik, Psikiatri Forensik, serta VeR &amp; SKM.</p>
+      </div>
+      <div class="stats">
+        <div class="stat-pill" id="statScore">Skor: 0 / 100</div>
+        <div class="stat-pill" id="statAnswered">Dijawab: 0 / 100</div>
+        <div class="stat-pill" id="statAcc">Akurasi: 0%</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-modal" id="summaryBox"></section>
+
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <select id="topicFilter" aria-label="Filter Topik">
+          <option value="ALL">Semua Topik (100 Soal)</option>
+          <option value="Budaya">1. Keragaman Budaya &amp; Praktik Kedokteran</option>
+          <option value="Enhancement">2. Human Enhancement &amp; Lingkungan</option>
+          <option value="ForensikHukum">3. Analisis Normatif &amp; Medikolegal Forensik</option>
+          <option value="Epistemik">4. Landasan Epistemik, Etik &amp; Prinsip Forensik</option>
+          <option value="PeranForensik">5. Peran Ilmu Forensik &amp; Prosedur Medikolegal</option>
+          <option value="Psikiatri">6. Psikiatri Forensik</option>
+          <option value="VeRSKM">7. Visum et Repertum, SKM &amp; Sertifikat Kematian</option>
+        </select>
+        <select id="viewMode" aria-label="Mode Tampilan">
+          <option value="paged">Mode Halaman (10 soal/halaman)</option>
+          <option value="all">Mode Semua Soal (100 soal)</option>
+          <option value="wrong">Hanya Soal Salah / Belum Dijawab</option>
+        </select>
+        <input type="search" id="searchBox" placeholder="Cari kata kunci, pasal, kasus..." />
+      </div>
+      <div class="toolbar-right">
+        <button class="btn-outline" id="revealAllBtn">Buka Semua Reasoning</button>
+        <button class="btn-primary" id="finishBtn">Rekap Nilai UAS</button>
+        <button class="btn-danger" id="resetBtn">Reset Jawaban</button>
+      </div>
+    </section>
+
+    <section class="progress-wrap">
+      <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;">
+        <span id="progressLabel">Progress pengerjaan: 0%</span>
+        <span id="pageLabel">Halaman 1</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <nav class="q-nav" id="qNav" aria-label="Navigasi Nomor Soal"></nav>
+
+    <section id="quizContainer"></section>
+
+    <div class="pager" id="pagerBar">
+      <button class="btn-outline" id="prevPageBtn">← Halaman Sebelumnya</button>
+      <span id="pagerInfo" style="font-weight:600;color:var(--muted);"></span>
+      <button class="btn-primary" id="nextPageBtn">Halaman Berikutnya →</button>
+    </div>
+  </main>
+
+  <script>
+    const TOPIC_META = {
+      Budaya: { label: "Keragaman Budaya", ppt: "PPT 1: Keragaman Budaya & Nilai dalam Praktik Kedokteran (dr. Harti Rahmi A)", pages: "Hal. 1–21" },
+      Enhancement: { label: "Human Enhancement", ppt: "PPT 2: Human Enhancement & Tanggung Jawab Generasi/Lingkungan (Siti Soekiswati)", pages: "Hal. 22–48" },
+      ForensikHukum: { label: "Normatif & Medikolegal", ppt: "PPT 3: Analisis Normatif & Medikolegal Forensik (Hari Wujoso)", pages: "Hal. 49–58" },
+      Epistemik: { label: "Epistemik Forensik", ppt: "PPT 4: Landasan Epistemik, Etik & Medikolegal Forensik (Hari Wujoso)", pages: "Hal. 59–68 & 104–113" },
+      PeranForensik: { label: "Peran & Prosedur Forensik", ppt: "PPT 5: Peran Ilmu Kedokteran Forensik & Prosedur Medikolegal (Busyra)", pages: "Hal. 69–103" },
+      Psikiatri: { label: "Psikiatri Forensik", ppt: "PPT 6: Psikiatri Forensik (dr. Erna Herawati, Sp.KJ)", pages: "Hal. 114–138" },
+      VeRSKM: { label: "VeR, SKM & Kematian", ppt: "PPT 7: Visum et Repertum, Surat Keterangan Medis & Sertifikat Kematian (Busyra)", pages: "Hal. 139–163" }
+    };
+
+    const KEYS = ["A", "B", "C", "D", "E"];
+
+    const TEMPLATES = {
+      Budaya: [
+        {
+          q: "Seorang pasien hipertensi di layanan primer menghentikan antihipertensi setelah emosinya terasa tenang karena menganggap 'darah tinggi' identik dengan mudah marah. Pendekatan paling tepat menurut paradigma biopsikososial-kultural adalah:",
+          correct: "Menggali illness narrative, meluruskan miskonsepsi secara empatik, lalu menegosiasikan terapi",
+          distractors: [
+            "Menegaskan otoritas biomedis tunggal bahwa emosi tidak relevan dengan tekanan darah",
+            "Membiarkan penghentian obat selama pasien merasa tidak mengalami keluhan fisik",
+            "Merujuk langsung ke psikiater tanpa membahas makna budaya istilah lokal",
+            "Melarang seluruh kebiasaan sosial pasien secara dogmatis agar tekanan darah turun"
+          ],
+          part: "Pergeseran Paradigma & Persepsi Lokal ('Darah Tinggi')",
+          page: "Hal. 3, 6, 9",
+          hint: "Jembatani kesenjangan antara disease dan illness sebelum mengubah rencana terapi.",
+          okWhy: "Mengakui pengalaman subjektif sebagai data klinis dan menegosiasikan pemahaman mencegah drop-out terapi kronis.",
+          badWhy: [
+            "Mengabaikan konteks budaya memperkuat kesenjangan komunikasi dan ketidakpatuhan.",
+            "Menormalkan penghentian obat meningkatkan risiko komplikasi kardiovaskular yang tidak terdeteksi.",
+            "Rujukan prematur mengabaikan peran dokter keluarga sebagai first contact dan edukator.",
+            "Larangan dogmatis memicu penolakan atau pencarian alternatif diam-diam."
+          ]
+        },
+        {
+          q: "Dalam triad sehat-sakit Kleinman–Helman, fenomena tetangga yang datang membesuk dan pasien memperoleh izin tidak bekerja karena kondisinya termasuk kategori:",
+          correct: "Sickness",
+          distractors: ["Disease", "Illness", "Explanatory model", "Structural competency"],
+          part: "Triad Sehat-Sakit: Disease, Illness, Sickness",
+          page: "Hal. 5",
+          hint: "Fokus pada status dan peran sosial yang dilekatkan oleh masyarakat.",
+          okWhy: "Sickness merepresentasikan status dan peran sosial yang dilekatkan masyarakat pada individu yang sakit.",
+          badWhy: [
+            "Disease adalah disfungsi biologis/fisiologis objektif seperti TD 160/100 mmHg.",
+            "Illness adalah pengalaman subjektif pasien dan keluarga seperti tengkuk terasa berat.",
+            "Explanatory model adalah kerangka 8+1 pertanyaan untuk menggali pemahaman pasien.",
+            "Structural competency adalah analisis hambatan sistemik dan akses layanan."
+          ]
+        },
+        {
+          q: "Keluarga pasien membawa sesajen dan doa karena meyakini sakit disebabkan gangguan roh leluhur. Sistem etiologi penyakit menurut antropologi kesehatan pada kasus ini adalah:",
+          correct: "Sistem personalistik",
+          distractors: ["Sistem naturalistik", "Sistem biomedis", "Sistem struktural", "Sistem integratif"],
+          part: "Etiologi Penyakit dalam Antropologi Kesehatan",
+          page: "Hal. 7",
+          hint: "Melibatkan intervensi aktif agen tertentu seperti roh atau guna-guna.",
+          okWhy: "Sistem personalistik mengaitkan sakit dengan intervensi aktif agen (makhluk halus, guna-guna, roh leluhur).",
+          badWhy: [
+            "Sistem naturalistik menekankan ketidakseimbangan elemen alami seperti angin atau panas-dingin.",
+            "Sistem biomedis berfokus pada patologi organ dan diagnosis objektif.",
+            "Sistem struktural merujuk pada determinan sosial-ekonomi dan akses.",
+            "Sistem integratif adalah penggabungan layanan formal dan komplementer berbasis bukti."
+          ]
+        },
+        {
+          q: "Seorang pasien dengan gangguan pembekuan darah meminta dilakukan kerokan karena 'masuk angin'. Keputusan klinis berbasis matriks evaluasi CAM yang paling tepat adalah:",
+          correct: "Menghindari kerokan dan mendiskusikan risiko perdarahan secara terbuka tanpa menghakimi",
+          distractors: [
+            "Menganjurkan kerokan karena termasuk kategori safe and effective pada materi",
+            "Menyetujui kerokan selama dilakukan oleh battra berlisensi di luar puskesmas",
+            "Menolak seluruh pengobatan pasien karena memakai istilah lokal 'masuk angin'",
+            "Mengganti antikoagulan dengan jamu racikan tradisional agar kerokan aman"
+          ],
+          part: "Refleksi Lokal 'Masuk Angin' & Matriks Evaluasi CAM",
+          page: "Hal. 8, 17–18",
+          hint: "Perhatikan pengingat keamanan pada kondisi koagulopati dan kulit terinfeksi.",
+          okWhy: "Kerokan lembut hanya ditoleransi pada pasien tanpa kontraindikasi; pada gangguan pembekuan darah risiko perdarahan mendominasi.",
+          badWhy: [
+            "Materi menyebut kerokan lembut hanya pada konteks aman, bukan pada gangguan koagulasi.",
+            "Lisensi tradisional tidak menghapus risiko mekanis pada gangguan pembekuan darah.",
+            "Penolakan menyeluruh merusak aliansi terapeutik dan cultural humility.",
+            "Mengganti antikoagulan dengan jamu berisiko interaksi tak terprediksi dan trombosis."
+          ]
+        },
+        {
+          q: "Instrumen antropologi kesehatan dari Arthur Kleinman (8+1 pertanyaan) yang paling tepat digunakan untuk mengetahui siapa yang menentukan persetujuan terapi di rumah adalah:",
+          correct: "Pertanyaan ke-9 tentang pengambil keputusan kesehatan di keluarga",
+          distractors: [
+            "Pertanyaan tentang nama masalah/penyakit menurut pasien",
+            "Pertanyaan tentang mekanisme kerja penyakit di dalam tubuh",
+            "Pertanyaan tentang perkiraan durasi dan tingkat keparahan",
+            "Culturagram bagian hambatan bahasa dan diskriminasi"
+          ],
+          part: "Explanatory Model (8+1 Pertanyaan) & Culturagram",
+          page: "Hal. 10–12",
+          hint: "Elemen tambahan '+1' pada model Kleinman mengarah pada jejaring keputusan keluarga.",
+          okWhy: "Pertanyaan ke-9 memetakan pihak keluarga yang membantu mengambil keputusan kesehatan agar konseling FOMC efektif.",
+          badWhy: [
+            "Pertanyaan pertama menggali label penyakit, bukan otoritas keputusan.",
+            "Pertanyaan keempat menggali patofisiologi menurut pasien.",
+            "Pertanyaan kelima menggali prognosis subjektif.",
+            "Culturagram memetakan pengaruh dan hambatan secara diagramatik, bukan butir ke-9 Kleinman."
+          ]
+        },
+        {
+          q: "Pada kasus ibu hamil Minang yang pantang makan ikan karena takut bayi 'bau amis', penerapan Cultural Counseling Skills (CCS) yang paling selaras dengan nilai Keislaman adalah:",
+          correct: "Menghormati kepercayaan adat, menjelaskan kebutuhan protein, dan mencari alternatif lauk sesuai syariat",
+          distractors: [
+            "Menyatakan pantangan adat sebagai bentuk syirik yang wajib ditinggalkan",
+            "Memaksakan konsumsi suplemen tanpa menjelaskan alasan kebutuhan gizi janin",
+            "Mengabaikan peran keluarga karena keputusan gizi mutlak di tangan ibu",
+            "Memasukkan ikan secara tersembunyi ke makanan pasien"
+          ],
+          part: "Aplikasi CCS (Kasus 2) & Integrasi Nilai Keislaman",
+          page: "Hal. 14, 20",
+          hint: "Hormati tradisi selama tidak mengandung syirik, bahaya, atau melanggar syariat.",
+          okWhy: "Menghormati adat sambil menjembatani kebutuhan nutrisi menjaga hifz an-nafs dan martabat keluarga.",
+          badWhy: [
+            "Pantangan pangan budaya bukan syirik; labelisasi dogmatis merusak kepercayaan.",
+            "Paksaan tanpa edukasi menurunkan adherence dan otonomi pasien.",
+            "Mengabaikan dinamika keluarga bertentangan dengan FOMC.",
+            "Tindakan tersembunyi melanggar kejujuran, otonomi, dan etika profesi."
+          ]
+        },
+        {
+          q: "Dalam model negosiasi klinis 3 langkah pada nelayan perokok berat, menghubungkan kesehatan paru dengan kemampuan melaut dan napas panjang berada pada tahap:",
+          correct: "Explain & Bridge",
+          distractors: ["Listen & Validate", "Negotiate", "Structural Competency", "COPC"],
+          part: "Kasus 3 & Model Negosiasi Klinis 3 Langkah",
+          page: "Hal. 15",
+          hint: "Tahap kedua menjembatani perspektif medis dengan metafora kehidupan pasien.",
+          okWhy: "Explain & Bridge menerjemahkan risiko medis ke analogi yang bermakna bagi pekerjaan nelayan.",
+          badWhy: [
+            "Listen & Validate berfokus mendengar dan memvalidasi kecemasan tanpa mengoreksi.",
+            "Negotiate adalah tahap penyepakatan rencana realistis yang aman dan dapat diterima.",
+            "Structural competency mengkaji determinan sistemik, bukan langkah negosiasi ini.",
+            "COPC adalah pendekatan layanan primer berorientasi komunitas."
+          ]
+        },
+        {
+          q: "Jamu racikan ilegal yang terbukti mengandung Bahan Kimia Obat (BKO) seperti steroid atau piroksikam diklasifikasikan pada matriks evaluasi CAM sebagai:",
+          correct: "Unsafe & Effective",
+          distractors: ["Safe & Effective", "Safe & Ineffective", "Unsafe & Ineffective", "Formal Biomedis"],
+          part: "Matriks Evaluasi CAM (Bagian 2)",
+          page: "Hal. 18",
+          hint: "Ada efek gejala tertentu, tetapi profil keamanannya berbahaya.",
+          okWhy: "BKO dapat memberi peredaan gejala sementara namun berpotensi berbahaya sehingga memerlukan revisi dan edukasi ketat.",
+          badWhy: [
+            "Safe & Effective berlaku untuk intervensi aman dan terbukti bermanfaat seperti kunyit asam ringan.",
+            "Safe & Ineffective merujuk pada praktik aman dengan bukti efektivitas rendah.",
+            "Unsafe & Ineffective berlaku untuk praktik berbahaya tanpa bukti manfaat seperti zat beracun.",
+            "Jamu ilegal BKO bukan bagian dari sistem biomedis formal."
+          ]
+        },
+        {
+          q: "Saat mengintegrasikan antropologi dan etika klinis, pertanyaan ketiga ('Di mana ketegangan etikanya?') paling tepat mengidentifikasi:",
+          correct: "Konflik nilai pasien-profesional, risiko medis vs harmoni keluarga, atau otonomi vs perlindungan",
+          distractors: [
+            "Kode ICD-10 penyebab langsung kematian pasien",
+            "Tarif klaim pembiayaan fasilitas kesehatan tingkat pertama",
+            "Jumlah sampel laboratorium untuk uji profisiensi forensik",
+            "Masa retensi arsip dokumen pro justitia"
+          ],
+          part: "Integrasi Antropologi & Etika Klinis: 3 Pertanyaan",
+          page: "Hal. 19",
+          hint: "Pertanyaan 1 = medis, Pertanyaan 2 = sosial-budaya, Pertanyaan 3 = dilema nilai.",
+          okWhy: "Filter ketiga memetakan dilema normatif yang harus diseimbangkan dalam keputusan klinis sensitif budaya.",
+          badWhy: [
+            "ICD-10 dan sertifikat kematian termasuk ranah pelaporan mortalitas (PPT 7).",
+            "Pembiayaan adalah aspek administratif/regulasi, bukan ketegangan etik inti.",
+            "Uji profisiensi laboratorium berada pada ranah manajemen mutu forensik.",
+            "Retensi arsip VeR 20 tahun merupakan ketentuan prosedural medikolegal."
+          ]
+        },
+        {
+          q: "Konsep cultural humility dalam praktik kedokteran Islami menekankan:",
+          correct: "Kesadaran keterbatasan sudut pandang sendiri dan kesediaan terus belajar dari pengalaman pasien",
+          distractors: [
+            "Keyakinan bahwa otoritas medis selalu lebih unggul dari nilai lokal",
+            "Penyeragaman seluruh konseling tanpa mempertimbangkan bahasa pasien",
+            "Penggantian pedoman klinis berbasis bukti dengan tradisi turun-temurun",
+            "Pembatasan keterlibatan keluarga secara mutlak dalam setiap keputusan"
+          ],
+          part: "Integrasi Nilai Keislaman & Take Home Message",
+          page: "Hal. 20–21",
+          hint: "Kerendahan hati budaya menuntut refleksi diri berkelanjutan dan penghormatan kemanusiaan.",
+          okWhy: "Cultural humility memadukan ihsan dan hifz an-nafs melalui keterbukaan belajar dari pasien.",
+          badWhy: [
+            "Anggapan superioritas otoritas justru memicu paternalisme dan kegagalan komunikasi.",
+            "Konseling seragam mengabaikan konteks budaya dan hambatan bahasa.",
+            "EBM tetap menjadi dasar medis; tradisi diharmonisasikan selama aman dan sesuai syariat.",
+            "Pemberdayaan keluarga tetap penting sesuai kebutuhan dan persetujuan pasien."
+          ]
+        }
+      ],
+      Enhancement: [
+        {
+          q: "Perbedaan konseptual utama antara terapi genetik dan genetic enhancement pada materi bioetika terletak pada:",
+          correct: "Orientasi perbaikan kelainan penyakit vs peningkatan karakteristik di luar kebutuhan terapeutik",
+          distractors: [
+            "Sifat pewarisan antargenerasi yang selalu ada pada terapi genetik",
+            "Kewajiban penggunaan CRISPR-Cas9 hanya pada genetic enhancement",
+            "Tidak diperlukannya informed consent pada terapi genetik somatik",
+            "Pengecualian risiko off-target pada genetic enhancement"
+          ],
+          part: "Landasan Konsep: Tiga Istilah & Terapi vs Enhancement",
+          page: "Hal. 26–27, 29",
+          hint: "Bandingkan tujuan memulihkan fungsi normal dengan melampaui batas normal.",
+          okWhy: "Terapi berorientasi mengatasi penyakit/kerusakan, sedangkan enhancement meningkatkan kemampuan melampaui fungsi normal.",
+          badWhy: [
+            "Pewarisan terjadi pada germline/heritable editing, bukan definisi dasar terapi genetik.",
+            "CRISPR-Cas9 adalah alat rekayasa, bukan pembeda mutlak tujuan etisnya.",
+            "Informed consent tetap wajib pada intervensi klinis maupun riset.",
+            "Risiko off-target dan mosaicism tetap relevan pada kedua pendekatan."
+          ]
+        },
+        {
+          q: "Kontroversi ilmiah dan etik pada kasus bayi kembar CRISPR oleh He Jiankui (2018) meliputi hal-hal berikut, KECUALI:",
+          correct: "Indikasi medis absolut yang tidak tergantikan oleh pencegahan HIV konvensional",
+          distractors: [
+            "Potensi off-target effects berupa perubahan DNA di luar target",
+            "Mosaicism akibat tidak semua sel embrio memiliki modifikasi seragam",
+            "Keterbatasan proteksi karena HIV juga dapat memakai koreseptor CXCR4",
+            "Kurangnya bukti keamanan prakonklinis dan jangka panjang yang memadai"
+          ],
+          part: "Kasus He Jiankui",
+          page: "Hal. 24–25",
+          hint: "Cari pernyataan yang justru bertentangan dengan fakta kontroversi kasus tersebut.",
+          okWhy: "Justru tidak terdapat indikasi medis kuat karena pencegahan HIV sudah tersedia dengan metode medis mapan.",
+          badWhy: [
+            "Off-target effects merupakan risiko nyata pengeditan CRISPR.",
+            "Mosaicism pada embrio mempersulit prediksi fenotipe dan keamanan.",
+            "CCR5 bukan satu-satunya koreseptor HIV sehingga klaim kekebalan belum terbukti.",
+            "Ketiadaan bukti keamanan memadai melanggar prinsip kehati-hatian dan non-maleficence."
+          ]
+        },
+        {
+          q: "Intervensi brain stimulation atau brain-computer interface untuk meningkatkan fungsi di luar kebutuhan medis tergolong sebagai:",
+          correct: "Neuroenhancement",
+          distractors: ["Life-span enhancement", "Genetic enhancement", "Reproductive enhancement", "Somatic therapy"],
+          part: "Bentuk-bentuk Human Enhancement",
+          page: "Hal. 30",
+          hint: "Cocokkan modalitas intervensi dengan domain sistem saraf.",
+          okWhy: "Neuroenhancement mencakup stimulasi otak dan BCI yang memodulasi fungsi saraf/kognitif.",
+          badWhy: [
+            "Life-span enhancement berfokus memperpanjang usia dan memperlambat penuaan.",
+            "Genetic enhancement mengubah karakteristik melalui rekayasa genetik.",
+            "Reproductive enhancement berkaitan dengan seleksi embrio atau modifikasi terwariskan.",
+            "Somatic therapy merujuk pada pemulihan medis sel tubuh, bukan peningkatan non-terapeutik."
+          ]
+        },
+        {
+          q: "Mahasiswa mengonsumsi obat peningkat konsentrasi tanpa indikasi medis akibat tekanan kompetisi akademik. Dilema etika yang paling menonjol adalah:",
+          correct: "Otonomi dan kebebasan individu yang terdistorsi tekanan sosial",
+          distractors: [
+            "Kewajiban environmental stewardship atas limbah baterai implan",
+            "Kewenangan penyidik memerintahkan bedah mayat pro justitia",
+            "Kerahasiaan rekam medis pada kasus KLB penyakit menular",
+            "Penetapan fitness to stand trial pada terdakwa psikotik"
+          ],
+          part: "Dilema Etik: Otonomi dan Kebebasan Individu",
+          page: "Hal. 35",
+          hint: "Tanyakan apakah pilihan tersebut benar-benar bebas atau koersif secara sosial.",
+          okWhy: "Tekanan kompetitif dapat membuat pilihan enhancement kehilangan keleluasaan otonomi sejati.",
+          badWhy: [
+            "Limbah implan terkait tanggung jawab lingkungan (hal. 43–44).",
+            "Bedah mayat pro justitia adalah hukum acara pidana forensik.",
+            "Pembukaan rekam medis KLB terkait tata kelola kesehatan masyarakat.",
+            "Fitness to stand trial adalah ranah psikiatri forensik."
+          ]
+        },
+        {
+          q: "Perbedaan mendasar antara somatic genome editing dan germline genome editing dalam keadilan antargenerasi adalah:",
+          correct: "Potensi pewarisan perubahan genetik kepada keturunan berikutnya",
+          distractors: [
+            "Kewajiban uji profisiensi ISO/IEC 17025 hanya pada somatic editing",
+            "Larangan informed consent secara mutlak pada germline editing",
+            "Tidak adanya dampak ekologis pada germline genome editing",
+            "Ketiadaan kebutuhan evaluasi manfaat-risiko pada somatic editing"
+          ],
+          part: "Keadilan Antargenerasi: Somatic vs Germline Genome Editing",
+          page: "Hal. 31, 38–39",
+          hint: "Sel tubuh vs sel reproduksi/embrio.",
+          okWhy: "Germline editing berpotensi diwariskan sehingga tanggung jawab etiknya melampaui individu yang diintervensi.",
+          badWhy: [
+            "ISO/IEC 17025 adalah standar akreditasi laboratorium forensik/pengujian.",
+            "Persetujuan dan tata kelola tetap krusial dalam riset/etika reproduksi.",
+            "Seluruh teknologi biomedis memiliki jejak sumber daya, energi, dan limbah.",
+            "Somatic editing tetap menuntut keselamatan, manfaat, dan persetujuan."
+          ]
+        },
+        {
+          q: "Penerapan precautionary principle (prinsip kehati-hatian) pada teknologi human enhancement berarti:",
+          correct: "Mengembangkan inovasi secara bertahap dengan bukti keamanan, pengawasan, dan evaluasi jangka panjang",
+          distractors: [
+            "Menolak seluruh riset biomedis meskipun memiliki dasar ilmiah kuat",
+            "Mempercepat aplikasi klinis segera setelah kelayakan teknis tercapai",
+            "Mengabaikan dampak antargenerasi demi keunggulan ekonomi jangka pendek",
+            "Menyerahkan seluruh keputusan etik kepada komersialisasi pasar"
+          ],
+          part: "Precautionary Principle & Intergenerational Justice",
+          page: "Hal. 40–41",
+          hint: "Bukan anti-inovasi, melainkan kehati-hatian berbasis bukti.",
+          okWhy: "Precautionary principle menuntut verifikasi keamanan, dampak keturunan, dan tata kelola berkelanjutan.",
+          badWhy: [
+            "Prinsip ini bukan penolakan dogmatis terhadap inovasi.",
+            "Kelayakan teknis tidak otomatis membenarkan penggunaan klinis.",
+            "Mengorbankan generasi mendatang melanggar intergenerational justice.",
+            "Komersialisasi tanpa regulasi memperburuk ketimpangan dan risiko."
+          ]
+        },
+        {
+          q: "Penilaian etik siklus hidup teknologi biomedis pada environmental responsibility mencakup aspek berikut, KECUALI:",
+          correct: "Pengabaian konsumsi energi AI dan pengelolaan limbah implan",
+          distractors: [
+            "Eksploitasi logam, mineral, serta bahan baku perangkat",
+            "Konsumsi energi komputasi genomik dan AI",
+            "Limbah elektronik, baterai, dan bahan kimia laboratorium",
+            "Keamanan hayati organisme hasil rekayasa terhadap ekosistem"
+          ],
+          part: "Environmental Responsibility, One Health & Planetary Health",
+          page: "Hal. 42–45",
+          hint: "Cari pernyataan yang justru bertentangan dengan stewardship lingkungan.",
+          okWhy: "Siklus hidup teknologi justru mewajibkan evaluasi energi, limbah, keamanan hayati, dan ketimpangan ekologis.",
+          badWhy: [
+            "Bahan baku dan mineral adalah komponen nyata siklus hidup alat medis.",
+            "Infrastruktur data/AI memiliki jejak energi signifikan.",
+            "Limbah B3 dan elektronik medis memerlukan pengelolaan khusus.",
+            "Biosafety mencegah dampak organisme rekayasa pada ekosistem."
+          ]
+        },
+        {
+          q: "Pada kerangka regulasi Indonesia (UU No. 17/2023 dan PP No. 28/2024), ketentuan pemeriksaan genetik dan teknologi biomedis:",
+          correct: "Bukan izin umum untuk genetic enhancement atau germline editing tanpa kajian etik dan keselamatan",
+          distractors: [
+            "Melegalkan pengeditan embrio komersial bebas pengawasan etik",
+            "Menghapus kewajiban kerahasiaan dan larangan diskriminasi genetik",
+            "Membatasi teknologi kesehatan hanya pada metabolomik saja",
+            "Membebaskan dokter dari tanggung jawab informed consent"
+          ],
+          part: "Tata Kelola: Kerangka Regulasi di Indonesia",
+          page: "Hal. 46",
+          hint: "Perhatikan Pasal 336–338 UU 17/2023 dan Pasal 1033–1034 PP 28/2024.",
+          okWhy: "Regulasi menekankan risiko-manfaat, mutu, kerahasiaan, dan larangan diskriminasi—bukan cek kosong untuk enhancement.",
+          badWhy: [
+            "Inovasi tetap tunduk pada penilaian hukum, keselamatan, dan etika penelitian.",
+            "PP 28/2024 justru relevan dengan kerahasiaan dan larangan diskriminasi genetik.",
+            "Pasal 338 mencakup genomik, transkriptomik, proteomik, dan metabolomik.",
+            "Informed consent dan tanggung jawab profesional tetap berlaku."
+          ]
+        },
+        {
+          q: "Risiko sosial dari human enhancement terhadap martabat manusia (human dignity) yang paling perlu diwaspadai dokter adalah:",
+          correct: "Stigmatisasi dan diskriminasi terhadap kelompok yang tidak ditingkatkan teknologinya",
+          distractors: [
+            "Hilangnya kebutuhan dokumentasi medis pada fasilitas kesehatan",
+            "Menurunnya nilai intrinsik seluruh tenaga kesehatan",
+            "Otomatisnya kesetaraan akses ekonomi di seluruh populasi",
+            "Tidak diperlukannya lagi pengawasan komite etik"
+          ],
+          part: "Dilema Etik: Martabat dan Hakikat Kemanusiaan",
+          page: "Hal. 33–34, 37",
+          hint: "Nilai manusia tidak ditentukan oleh produktivitas atau modifikasi biologis.",
+          okWhy: "Enhancement berisiko menciptakan hierarki biologis yang memicu stigma dan diskriminasi pada kelompok rentan.",
+          badWhy: [
+            "Dokumentasi medis tetap wajib dalam praktik profesional.",
+            "Martabat manusia bersifat intrinsik dan tidak bergantung pada enhancement.",
+            "Biaya tinggi justru berpotensi memperlebar kesenjangan sosial-ekonomi.",
+            "Pengawasan etik dan tata kelola justru semakin krusial."
+          ]
+        },
+        {
+          q: "Hubungan antara One Health dan Planetary Health dalam konteks inovasi biomedis paling tepat digambarkan sebagai:",
+          correct: "Keterkaitan kesehatan manusia-hewan-ekosistem serta ketergantungan kesehatan pada batas ekologis planet",
+          distractors: [
+            "Pemisahan tegas antara kesehatan klinis individu dan kelestarian alam",
+            "Prioritas mutlak peningkatan umur biologis meski merusak biosfer",
+            "Penggantian seluruh regulasi lingkungan oleh standar rumah sakit",
+            "Pembatasan tanggung jawab dokter hanya pada ruang konsultasi"
+          ],
+          part: "Environmental Stewardship, One Health & Planetary Health",
+          page: "Hal. 45–46",
+          hint: "Lihat dua definisi berdampingan pada slide ke-22 materi enhancement.",
+          okWhy: "One Health menyoroti keterkaitan manusia-hewan-lingkungan, sedangkan Planetary Health menekankan batas ekologis sistem alam.",
+          badWhy: [
+            "Kedua kerangka justru menegaskan interdependensi, bukan pemisahan.",
+            "Kesehatan berkelanjutan menolak mengorbankan ekosistem demi intervensi jangka pendek.",
+            "Regulasi lingkungan dan kesehatan saling melengkapi.",
+            "Dokter memiliki tanggung jawab sosial dan ekologis yang lebih luas."
+          ]
+        }
+      ],
+      ForensikHukum: [
+        {
+          q: "Tantangan utama arsitektur regulasi forensik di Indonesia yang memicu ketegangan antara pendekatan pro justitia dan hak keluarga adalah:",
+          correct: "Disharmoni horizontal antarrezim hukum acara pidana, hukum kesehatan, dan regulasi sektoral",
+          distractors: [
+            "Ketiadaan kewajiban sumpah jabatan bagi dokter pemeriksa",
+            "Penghapusan seluruh ketentuan perlindungan data genetik",
+            "Kewenangan tunggal pasien memerintahkan autopsi forensik",
+            "Penyetaraan otomatis VeR dengan putusan hakim"
+          ],
+          part: "Arsitektur Regulasi Berlapis & Pergeseran Paradigma",
+          page: "Hal. 50–53",
+          hint: "Bandingkan orientasi KUHAP/UU 20/2025 dengan UU 17/2023 & PP 28/2024.",
+          okWhy: "Rezim pidana menekankan kebenaran materiil imperatif, sedangkan hukum kesehatan menekankan etika medis dan hak keluarga.",
+          badWhy: [
+            "Kewajiban memberikan keterangan di bawah sumpah tetap diatur undang-undang.",
+            "Data genetik spesifik dilindungi dalam kerangka PDP (UU No. 27/2022).",
+            "Kewenangan perintah penyidikan berbeda dengan hak keluarga/yandokum.",
+            "Pendapat ahli membantu pembuktian, bukan menggantikan putusan hakim."
+          ]
+        },
+        {
+          q: "Dalam pembaruan hukum acara (UU No. 20/2025), Pasal 1 ayat (51) dan Pasal 235 relevan dengan forensik karena:",
+          correct: "Memperjelas derajat ahli dan mengakui bukti elektronik dengan parameter autentisitas yang perlu dijaga",
+          distractors: [
+            "Menghapus kebutuhan chain of custody untuk barang bukti digital",
+            "Melegalkan kesimpulan akhir kasus pidana dibuat langsung oleh AI",
+            "Menghapus perbedaan antara keterangan saksi dan surat",
+            "Mewajibkan seluruh pemeriksaan forensik dilakukan tanpa permintaan tertulis"
+          ],
+          part: "KUHAP, UU 20/2025 & Forensik Digital",
+          page: "Hal. 51–52, 55",
+          hint: "AI berperan sebagai alat bantu, bukan pengganti ahli.",
+          okWhy: "Pengakuan bukti elektronik menuntut keotentikan, hashing, validasi metode, dan akuntabilitas manusia.",
+          badWhy: [
+            "Tanpa chain of custody dan audit trail, nilai pembuktian gugur.",
+            "AI tidak boleh menggantikan akuntabilitas dan inferensi akhir ahli.",
+            "Klasifikasi alat bukti tetap membedakan jenis pembuktian.",
+            "Permintaan tertulis penyidik tetap menjadi dasar prosedural resmi."
+          ]
+        },
+        {
+          q: "Prinsip tata kelola AI dalam forensik digital yang wajib ditegakkan ahli adalah:",
+          correct: "Explainability, validasi metode, dan akuntabilitas manusia atas kesimpulan akhir",
+          distractors: [
+            "Automation bias penuh agar proses sidang lebih cepat",
+            "Kerahasiaan algoritma tertutup dari uji validasi ilmiah",
+            "Penghapusan audit trail untuk melindungi privasi sistem",
+            "Penggantian saksi ahli oleh keluaran model generatif"
+          ],
+          part: "Forensik Digital & Kesenjangan Regulasi AI",
+          page: "Hal. 55, 67",
+          hint: "Ingat pilar 'Alat Bantu, Bukan Pengganti Ahli'.",
+          okWhy: "AI berisiko membawa bias algoritmik dan deepfake sehingga kendali inferensi akhir wajib pada manusia.",
+          badWhy: [
+            "Automation bias adalah risiko yang harus dicegah, bukan diadopsi.",
+            "Validasi dan keterlacakan ilmiah diperlukan untuk admissibility.",
+            "Audit trail justru menjamin integritas dan ketertelusuran bukti.",
+            "Kesimpulan forensik menuntut pertanggungjawaban etis dan hukum ahli."
+          ]
+        },
+        {
+          q: "Standar kompetensi laboratorium yang menjamin validitas dan independensi hasil pengujian forensik adalah:",
+          correct: "SNI ISO/IEC 17025",
+          distractors: ["ICD-10", "DSM-5-TR", "SNOMED-CT", "ISO 9001 tanpa uji profisiensi"],
+          part: "Rantai Kustodi & Akreditasi Laboratorium",
+          page: "Hal. 56, 65",
+          hint: "Berpasangan dengan chain of custody untuk admissibility hukum.",
+          okWhy: "SNI ISO/IEC 17025 menjadi acuan akreditasi kompetensi laboratorium untuk menjamin reliabilitas bukti.",
+          badWhy: [
+            "ICD-10 adalah klasifikasi penyakit/penyebab kematian.",
+            "DSM-5-TR adalah pedoman diagnostik psikiatri klinis.",
+            "SNOMED-CT adalah terminologi klinis, bukan standar akreditasi lab forensik.",
+            "Manajemen mutu forensik menekankan akreditasi terukur dan uji profisiensi."
+          ]
+        },
+        {
+          q: "Pada sengketa pelayanan medis, pendekatan yang dikedepankan dalam kerangka normatif materi adalah:",
+          correct: "Mediasi sebagai primum remedium",
+          distractors: [
+            "Litigasi pidana sebagai upaya pertama wajib",
+            "Publikasi rekam medis ke media massa untuk transparansi",
+            "Pengabaian perlindungan hukum institusional bagi tenaga medis",
+            "Pencabutan otomatis SIP sebelum pemeriksaan etik"
+          ],
+          part: "Klasifikasi Bukti Ahli & Jalur Sengketa Medis",
+          page: "Hal. 57",
+          hint: "Lihat tabel klasifikasi instrumen pada baris sengketa pelayanan medis.",
+          okWhy: "Pasal 310 UU No. 17/2023 menempatkan mediasi sebagai mekanisme penyelesaian sengketa yang diutamakan.",
+          badWhy: [
+            "Jalur pidana bukan instrumen awal sengketa pelayanan medis rutin.",
+            "Membuka rekam medis ke publik melanggar kerahasiaan dan etika.",
+            "Profesi berhak atas perlindungan hukum institusional yang proporsional.",
+            "Sanksi administratif/disiplin mengikuti prosedur hukum yang sah."
+          ]
+        },
+        {
+          q: "Urutan kerangka penyelesaian kasus medikolegal tahap demi tahap (Tahap 01–07) diakhiri dengan:",
+          correct: "Akuntabilitas etik (kerahasiaan, independensi, dan perlindungan hukum)",
+          distractors: [
+            "Pengambilan sampel sebelum verifikasi SPV",
+            "Penyerahan VeR langsung kepada keluarga korban",
+            "Penghapusan catatan rantai kustodi setelah sidang",
+            "Penetapan vonis pidana oleh dokter pemeriksa"
+          ],
+          part: "Kerangka Penyelesaian Tahap demi Tahap",
+          page: "Hal. 58",
+          hint: "Setelah konversi dan uji sidang, tahap terakhir mengunci tata kelola profesi.",
+          okWhy: "Tahap 07 menegaskan akuntabilitas etik, independensi, kerahasiaan, dan perlindungan hukum.",
+          badWhy: [
+            "Verifikasi kewenangan dan SPO harus dilakukan sejak awal.",
+            "VeR bersifat rahasia dan diserahkan kepada penyidik/pengadilan.",
+            "Audit trail dan dokumentasi harus terjaga dan dapat diaudit.",
+            "Vonis pidana adalah wewenang majelis hakim."
+          ]
+        },
+        {
+          q: "Dalam layanan forensik klinik terkait kekerasan seksual (UU No. 12/2022), pendekatan yang dituntut adalah:",
+          correct: "Layanan multidisiplin yang mencegah reviktimisasi dan menjaga kerahasiaan",
+          distractors: [
+            "Pemeriksaan berulang oleh banyak pihak tanpa koordinasi",
+            "Pengabaian persetujuan dan martabat korban demi kecepatan berkas",
+            "Penyerahan foto luka langsung kepada media sosial penyidik",
+            "Penilaian kecakapan mental tanpa keterlibatan psikiatri"
+          ],
+          part: "Rezim Khusus: Klinik, Psikiatri & Genetik",
+          page: "Hal. 54, 63",
+          hint: "Integrasikan UU TPKS dengan prinsip non-maleficence.",
+          okWhy: "Rezim TPKS menuntut koordinasi multidisiplin, empati, dan perlindungan privasi agar korban tidak mengalami trauma ganda.",
+          badWhy: [
+            "Pemeriksaan tidak terkoordinasi meningkatkan reviktimisasi.",
+            "Martabat dan otonomi korban tetap wajib dihormati.",
+            "Dokumentasi foto wajib dibatasi aksesnya secara ketat.",
+            "Isu kejiwaan/kompetensi memerlukan asesmen psikiatrik yang sesuai."
+          ]
+        },
+        {
+          q: "Kegagalan hashing atau akses ilegal terhadap bukti digital forensik berdampak langsung pada:",
+          correct: "Gugurnya nilai pembuktian / admissibility di pengadilan",
+          distractors: [
+            "Meningkatnya bobot keterangan ahli secara otomatis",
+            "Kewajiban hakim mengabaikan keberatan penasihat hukum",
+            "Berubahnya status dokumen menjadi akta otentik notaris",
+            "Hapusnya kebutuhan validasi metode laboratorium"
+          ],
+          part: "Rantai Kustodi & Akreditasi Laboratorium",
+          page: "Hal. 56, 64",
+          hint: "Integritas bukti adalah syarat mutlak penerimaan hukum.",
+          okWhy: "Tanpa integritas kriptografis/fisik dan legalitas akses, rantai kustodi terputus sehingga bukti diragukan keabsahannya.",
+          badWhy: [
+            "Bukti cacat integritas justru melemahkan pembuktian.",
+            "Pengadilan wajib menguji keabsahan alat bukti secara objektif.",
+            "Dokumen forensik tunduk pada hukum acara pembuktian, bukan notariat.",
+            "Validasi metode tetap wajib pada bukti yang sah sekalipun."
+          ]
+        },
+        {
+          q: "Multitafsir kedudukan dokter umum dalam pemeriksaan forensik berpotensi menimbulkan:",
+          correct: "Bias pembobotan antara keterangan ahli dan keterangan dokter",
+          distractors: [
+            "Keseragaman mutlak putusan perdata di seluruh pengadilan",
+            "Tidak diperlukannya surat permintaan tertulis penyidik",
+            "Otomatisnya penghapusan rahasia kedokteran",
+            "Kewenangan dokter menentukan pasal pemidanaan terdakwa"
+          ],
+          part: "KUHAP sebagai Fondasi Hukum Acara",
+          page: "Hal. 52, 57",
+          hint: "Bandingkan derajat keahlian dan kedudukan pembuktian.",
+          okWhy: "Ketidakjelasan batas keterangan ahli vs keterangan dokter dapat memengaruhi cara aparat menilai bobot pendapat medis.",
+          badWhy: [
+            "Putusan pengadilan tetap bergantung pada penilaian hakim dan fakta persidangan.",
+            "Permintaan tertulis tetap menjadi syarat prosedural.",
+            "Kerahasiaan medis hanya dibuka sesuai koridor hukum yang sah.",
+            "Kualifikasi hukum tindak pidana berada pada aparat penegak hukum."
+          ]
+        },
+        {
+          q: "Arah harmonisasi forensik di Indonesia menurut materi menekankan tiga pilar berikut, KECUALI:",
+          correct: "Penurunan standar akreditasi demi pemerataan cepat",
+          distractors: [
+            "Koherensi pasal antarrezim perundang-undangan",
+            "Independensi institusi pemeriksa dan laboratorium",
+            "Pembuktian terbuka yang dapat diuji silang",
+            "Standardisasi regulasi bukti digital dan AI"
+          ],
+          part: "Arah Harmonisasi & Kesimpulan",
+          page: "Hal. 59, 68",
+          hint: "Penguatan kapasitas dilakukan bertahap tanpa menurunkan standar.",
+          okWhy: "Materi secara tegas menolak penurunan standar; kesenjangan infrastruktur diatasi lewat penguatan bertahap.",
+          badWhy: [
+            "Sinkronisasi norma mengurangi disharmoni horizontal.",
+            "Independensi menjaga imparsialitas ahli.",
+            "Transparansi metodologis mendukung uji adversarial.",
+            "Standar digital/AI diperlukan untuk menutup kekosongan hukum."
+          ]
+        }
+      ],
+      Epistemik: [
+        {
+          q: "Pernyataan 'Medicine is a science of uncertainty and an art of probability' dalam prinsip dasar forensik berarti:",
+          correct: "Forensik mengelola ketidakpastian secara ilmiah, bukan berpura-pura menghapuskannya",
+          distractors: [
+            "Kesimpulan forensik harus selalu dinyatakan sebagai kepastian 100%",
+            "Hipotesis alternatif tidak perlu diuji bila temuan awal tampak jelas",
+            "Probabilitas menggantikan kebutuhan pemeriksaan fisik sistematis",
+            "Opini ahli boleh menyesuaikan ekspektasi penyidik"
+          ],
+          part: "Mengapa Prinsip Menentukan Segalanya",
+          page: "Hal. 60–61, 105–106",
+          hint: "Fokus pada batas inferensi dari jejak yang terbatas.",
+          okWhy: "Pemeriksaan forensik menyimpulkan dari jejak terbatas melalui pendekatan probabilistik dan falsifiabilitas terbuka.",
+          badWhy: [
+            "Klaim kepastian mutlak melampaui batas inferensi ilmiah.",
+            "Mengabaikan mekanisme alternatif melanggar falsifiabilitas.",
+            "Pendekatan probabilistik memperkuat—bukan menggantikan—observasi objektif.",
+            "Penyesuaian pada permintaan pihak peminta merusak imparsialitas."
+          ]
+        },
+        {
+          q: "Dalam prinsip epistemik forensik, kewajiban menguji setiap hipotesis terhadap mekanisme alternatif disebut:",
+          correct: "Falsifiabilitas terbuka",
+          distractors: ["Automation bias", "Reviktimisasi", "Yandokum", "Audit trail"],
+          part: "Prinsip Epistemik & Batas Inferensi",
+          page: "Hal. 61, 106",
+          hint: "Berkaitan dengan pengujian keterbantahan hipotesis ilmiah.",
+          okWhy: "Falsifiabilitas terbuka menuntut ahli mempertimbangkan penjelasan kompetitif sebelum menarik kesimpulan.",
+          badWhy: [
+            "Automation bias adalah kecenderungan mempercayai algoritma secara berlebihan.",
+            "Reviktimisasi adalah trauma/penderitaan tambahan pada korban.",
+            "Yandokum adalah pelayanan kedokteran untuk kepentingan hukum.",
+            "Audit trail adalah catatan kronologis rantai kustodi."
+          ]
+        },
+        {
+          q: "Pada prinsip etik-medikolegal forensik, imparsialitas mutlak menuntut:",
+          correct: "Pemeriksaan independen yang bebas dari konflik kepentingan",
+          distractors: [
+            "Pembelaan aktif terhadap kepentingan hukum pihak yang membayar",
+            "Penyembunyian keterbatasan metode agar laporan terlihat kuat",
+            "Pemberian akses penuh rekam medis kepada seluruh pihak media",
+            "Penolakan informed consent pada seluruh korban hidup"
+          ],
+          part: "Prinsip Etik & Medikolegal",
+          page: "Hal. 62, 107",
+          hint: "Ahli mengabdi pada kebenaran ilmiah dan keadilan, bukan pihak tertentu.",
+          okWhy: "Imparsialitas menjaga kredibilitas ahli di hadapan penyidik, penasihat hukum, dan hakim.",
+          badWhy: [
+            "Advokasi sepihak merusak objektivitas forensik.",
+            "Menutupi keterbatasan melanggar kejujuran ilmiah dan etika.",
+            "Kerahasiaan membatasi akses hanya pada kewenangan hukum.",
+            "Kasus hidup tetap menghormati otonomi dan persetujuan sesuai prosedur."
+          ]
+        },
+        {
+          q: "Empat unsur utama mekanisme Chain of Custody dalam prinsip hukum dan evidensial adalah:",
+          correct: "Legalitas perolehan, integritas bukti, audit trail lengkap, dan personel kompeten",
+          distractors: [
+            "Kecepatan rilis pers, opini subjektif, anonimitas pemeriksa, dan diskon biaya",
+            "Penghapusan label, pencampuran sampel, lisan tanpa arsip, dan delegasi bebas",
+            "Rekonstruksi TKP oleh dokter, vonis awal, mediasi paksa, dan hashing opsional",
+            "Sertifikasi ICD-10, otonomi pasien penuh, uji klinis fase 3, dan hak cipta"
+          ],
+          part: "Prinsip Hukum & Evidensial: Chain of Custody",
+          page: "Hal. 63, 108",
+          hint: "Jembatan antara validitas ilmiah dan penerimaan di pengadilan.",
+          okWhy: "Keempat elemen ini memastikan bukti tidak terkontaminasi, sah diperoleh, dan dapat diaudit kronologinya.",
+          badWhy: [
+            "Publikasi pers dan opini non-objektif merusak pembuktian.",
+            "Kontaminasi dan hilangnya catatan memutus rantai kustodi.",
+            "Dokter tidak menjatuhkan vonis maupun menggantikan rekonstruksi hukum.",
+            "Elemen tersebut bukan definisi chain of custody."
+          ]
+        },
+        {
+          q: "Dimensi manajemen mutu forensik mencakup perangkat berikut, KECUALI:",
+          correct: "Intervensi kesimpulan oleh instansi peminta pemeriksaan",
+          distractors: [
+            "Akreditasi laboratorium SNI ISO/IEC 17025 dan ILAC-G19",
+            "Uji profisiensi eksternal untuk mendeteksi bias sistematis",
+            "Audit berkala dan penerapan standar ISO/IEC 27037",
+            "Otonomi teknis pemeriksa"
+          ],
+          part: "Operasional Prosedural & Manajemen Mutu",
+          page: "Hal. 64, 109",
+          hint: "Cari faktor yang justru merusak mutu dan independensi.",
+          okWhy: "Otonomi teknis justru menuntut kebebasan dari intervensi pihak peminta pemeriksaan.",
+          badWhy: [
+            "SNI ISO/IEC 17025 dan ILAC-G19 adalah standar mutu laboratorium.",
+            "Uji profisiensi menguji akurasi lintas laboratorium secara eksternal.",
+            "ISO/IEC 27037 relevan bagi penanganan bukti digital.",
+            "Otonomi teknis adalah fondasi objektivitas."
+          ]
+        },
+        {
+          q: "Dalam operasionalisasi tahap demi tahap (Tahap 01–07), verifikasi SPV resmi dan informed consent berada pada:",
+          correct: "Tahap 01–02",
+          distractors: ["Tahap 03–04", "Tahap 05–06", "Tahap 07", "Pasca-vonis"],
+          part: "Operasionalisasi Tahap demi Tahap",
+          page: "Hal. 65, 110",
+          hint: "Dilakukan sebelum anamnesis, pengambilan sampel, dan pelaporan.",
+          okWhy: "Tahap awal memastikan legalitas permintaan dan persetujuan sebelum intervensi pemeriksaan.",
+          badWhy: [
+            "Tahap 03–04 fokus pada riwayat netral dan sampel fisik.",
+            "Tahap 05–06 fokus pada analisis laboratorium dan penyusunan visum.",
+            "Tahap 07 adalah uji adversarial di persidangan.",
+            "Verifikasi legalitas tidak boleh ditunda hingga setelah putusan."
+          ]
+        },
+        {
+          q: "Pada sintesis Arsitektur Lima Lapis Prinsip, lapisan paling dasar (Lapis 1) yang menopang seluruh lapisan di atasnya adalah:",
+          correct: "Fondasi epistemik-ilmiah",
+          distractors: [
+            "Lapis manajemen mutu",
+            "Lapis operasional-prosedural",
+            "Lapis hukum-evidensial",
+            "Lapis etik-medikolegal"
+          ],
+          part: "Sintesis: Arsitektur Lima Lapis Prinsip",
+          page: "Hal. 66, 111",
+          hint: "Dimulai dari pengelolaan ketidakpastian dan inferensi probabilistik.",
+          okWhy: "Lapis 1 adalah fondasi epistemik-ilmiah, diikuti etik-medikolegal (2), hukum-evidensial (3), operasional (4), dan mutu (5).",
+          badWhy: [
+            "Manajemen mutu berada pada Lapis 5 (puncak arsitektur).",
+            "Operasional-prosedural berada pada Lapis 4.",
+            "Hukum-evidensial berada pada Lapis 3.",
+            "Etik-medikolegal berada pada Lapis 2."
+          ]
+        },
+        {
+          q: "Resolusi operasional saat terjadi ketegangan antara otonomi korban dan kewajiban hukum (tekanan penolakan pemeriksaan) adalah:",
+          correct: "Dokumentasi eksplisit penolakan/batas pemeriksaan dan pencegahan reviktimisasi",
+          distractors: [
+            "Memaksakan pemeriksaan invasif tanpa pencatatan alasan",
+            "Menghapus catatan penolakan agar berkas penyidikan tetap lengkap",
+            "Menyerahkan keputusan paksa kepada keluarga jauh tanpa dasar hukum",
+            "Menghentikan seluruh layanan medis darurat pada korban"
+          ],
+          part: "Ketegangan Praktis & Resolusi Ilmiah",
+          page: "Hal. 67, 112",
+          hint: "Jaga keseimbangan antara hak tubuh korban dan akuntabilitas prosedur.",
+          okWhy: "Dokumentasi yang jelas dan empatik menjaga transparansi prosedural sekaligus menghormati martabat korban.",
+          badWhy: [
+            "Pemaksaan melanggar otonomi dan memperburuk trauma.",
+            "Menghilangkan fakta penolakan merusak integritas dokumentasi.",
+            "Keluarga tidak menggantikan kewenangan hukum dalam dilema ini.",
+            "Kegawatdaruratan medis tetap ditangani sesuai indikasi klinis."
+          ]
+        },
+        {
+          q: "Dokumentasi netral berlabel pro justitia dalam dimensi operasional-prosedural menuntut penggunaan:",
+          correct: "Bahasa objektif non-interpretatif yang dapat dipahami aparat dan publik hukum",
+          distractors: [
+            "Singkatan medis padat dan istilah Latin tanpa penjelasan",
+            "Spekulasi motif pelaku berdasarkan kesan emosional",
+            "Kesimpulan hukum mengenai bersalah atau tidaknya terdakwa",
+            "Catatan pribadi yang tidak terarsip di institusi"
+          ],
+          part: "Operasional Prosedural & Manajemen Mutu",
+          page: "Hal. 64, 109",
+          hint: "Pisahkan temuan faktual dari interpretasi atau kesimpulan hukum.",
+          okWhy: "Dokumentasi pro justitia harus objektif, terstruktur, dan bebas bias agar sah diuji di sidang.",
+          badWhy: [
+            "Singkatan/istilah asing memicu salah tafsir non-medis.",
+            "Motif dan niat bukan ranah temuan objektif luka/medis.",
+            "Kesalahan hukum mutlak menjadi ranah pengadilan.",
+            "Arsip institusional menjamin ketertelusuran dan akuntabilitas."
+          ]
+        },
+        {
+          q: "Kesimpulan utama landasan epistemik forensik menekankan bahwa pemeriksaan forensik yang sah menuntut:",
+          correct: "Operasionalisasi simultan kelima lapis prinsip yang dapat diaudit",
+          distractors: [
+            "Kecepatan pelaporan mengalahkan akurasi laboratorium",
+            "Ketergantungan penuh pada satu alat bukti tunggal",
+            "Pengabaian kesenjangan standar lokal demi efisiensi",
+            "Penggabungan peran advokat dan saksi ahli"
+          ],
+          part: "Kesimpulan Utama",
+          page: "Hal. 68, 113",
+          hint: "Koherensi ilmiah, etik, dan hukum berjalan beriringan.",
+          okWhy: "Validitas forensik lahir dari integrasi kelima lapis prinsip serta kapasitas institusional yang teraudit.",
+          badWhy: [
+            "Akurasi dan validitas tidak boleh dikorbankan demi kecepatan.",
+            "Pembuktian di sidang menilai keterpaduan alat bukti.",
+            "Penguatan kapasitas harus menjaga standar minimum.",
+            "Peran ahli harus independen dari kepentingan advokasi pihak."
+          ]
+        }
+      ],
+      PeranForensik: [
+        {
+          q: "Saat jaga IGD, jenazah datang dengan riwayat sakit lama namun ditemukan memar di beberapa bagian wajah. Langkah awal medikolegal yang paling tepat adalah:",
+          correct: "Menetapkan kematian, mengamankan/memperlakukan jenazah secara hormat, dan menunggu/meminta SPV tertulis penyidik untuk VeR",
+          distractors: [
+            "Langsung melakukan bedah mayat forensik tanpa permintaan penyidik demi kepastian",
+            "Memberikan surat keterangan kematian wajar sesuai cerita keluarga agar cepat pulang",
+            "Membersihkan seluruh memar dan memotretnya untuk diunggah ke grup sejawat",
+            "Menyerahkan jenazah ke penasihat hukum keluarga beserta salinan VeR"
+          ],
+          part: "Contoh Kasus IGD & Peran Dokter",
+          page: "Hal. 71, 75, 95–99",
+          hint: "Curiga kematian tidak wajar menuntut kehati-hatian prosedural dan SPV resmi.",
+          okWhy: "Temuan memar pada riwayat yang meragukan mengarah pada kewaspadaan kematian tidak wajar; bedah mayat pro justitia memerlukan permintaan resmi penyidik.",
+          badWhy: [
+            "Autopsi forensik tanpa dasar/SPV sah melanggar prosedur hukum acara.",
+            "Surat kematian wajar yang tidak sesuai fakta berisiko pidana (Pasal 395–396 KUHP).",
+            "Dokumentasi foto wajib menjaga privasi, keamanan, dan batasan akses.",
+            "VeR hanya diserahkan kepada penyidik atau pengadilan."
+          ]
+        },
+        {
+          q: "Perbedaan antara kematian somatis dan kematian seluler yang tepat menurut materi forensik adalah:",
+          correct: "Kematian somatis adalah berhentinya kardiorespirasi dan batang otak permanen; kematian seluler adalah berhentinya metabolisme jaringan",
+          distractors: [
+            "Kematian somatis selalu identik dengan vegetative state",
+            "Kematian seluler terjadi lebih dahulu sebelum henti napas dan jantung",
+            "Kematian somatis berarti seluruh jaringan tubuh langsung membusuk seketika",
+            "Vegetative state menunjukkan hilangnya fungsi batang otak total"
+          ],
+          part: "Aspek Medis Kematian",
+          page: "Hal. 76",
+          hint: "Jaringan dan organ berhenti berfungsi pada tingkat/kecepatan berbeda.",
+          okWhy: "Kematian somatis mendahului kematian seluler yang diikuti autolisis dan pembusukan secara bertahap.",
+          badWhy: [
+            "Vegetative state mempertahankan fungsi batang otak tanpa kesadaran kortikal.",
+            "Kematian seluler terjadi bertahap setelah berhentinya sirkulasi/oksigenasi.",
+            "Pembusukan adalah proses lanjutan, bukan kejadian instan.",
+            "Hilangnya fungsi batang otak permanen terkait kematian somatis/batang otak."
+          ]
+        },
+        {
+          q: "Pembukaan isi rekam medis tanpa persetujuan pasien menurut PP No. 28/2024 Pasal 783 dan Permenkes No. 36/2012 dibenarkan pada kondisi berikut, KECUALI:",
+          correct: "Permintaan tetangga atau rekan kerja untuk mengetahui kondisi cuti pasien",
+          distractors: [
+            "Permintaan aparat penegak hukum sesuai ketentuan",
+            "Penanggulangan KLB, wabah, atau bencana",
+            "Perlindungan kepentingan individu atau masyarakat yang diatur UU",
+            "Kepentingan audit medis atau perundang-undangan yang sah"
+          ],
+          part: "Surat Keterangan Medis & Confidentiality",
+          page: "Hal. 78",
+          hint: "Cari pihak yang tidak memiliki dasar hukum pembukaan rahasia medis.",
+          okWhy: "Pihak ketiga non-otoritatif seperti tetangga/rekan kerja tidak berhak mengakses isi rekam medis tanpa persetujuan.",
+          badWhy: [
+            "Penegak hukum memiliki koridor permintaan resmi sesuai hukum.",
+            "KLB/wabah/bencana merupakan pengecualian kesehatan masyarakat.",
+            "Perlindungan hukum tertentu membenarkan pembukaan terbatas.",
+            "Pengawasan/audit sah memiliki dasar regulasi."
+          ]
+        },
+        {
+          q: "Dalam patologi forensik, perbedaan antara sebab mati (cause), mekanisme mati, dan cara kematian (manner) yang tepat adalah:",
+          correct: "Sebab: penyakit/trauma/racun; mekanisme: gangguan fisiologis (asfiksia/perdarahan); cara: wajar atau tidak wajar",
+          distractors: [
+            "Sebab: wajar/tidak wajar; mekanisme: nama rumah sakit; cara: berat organ",
+            "Sebab: lebam mayat; mekanisme: identitas KTP; cara: interval waktu",
+            "Sebab: kode ICD-10; mekanisme: tanda tangan dokter; cara: arsip 20 tahun",
+            "Sebab: pembunuhan; mekanisme: luka robek; cara: asidosis"
+          ],
+          part: "Patologi Forensik",
+          page: "Hal. 79",
+          hint: "Bandingkan tiga kotak pada bagan patologi forensik.",
+          okWhy: "Ketiga komponen ini memisahkan etiologi dasar, proses patofisiologis terminal, dan klasifikasi hukum/epidemiologis.",
+          badWhy: [
+            "Wajar/tidak wajar adalah cara kematian, bukan sebab mati.",
+            "Perubahan postmortem membantu memperkirakan saat kematian.",
+            "Format administratif bukan definisi patologis kematian.",
+            "Pembunuhan adalah cara/konteks hukum, bukan mekanisme fisiologis."
+          ]
+        },
+        {
+          q: "Luka akibat suhu tinggi/rendah, listrik/petir, tekanan udara, radiasi, dan akustik diklasifikasikan dalam traumatologi forensik sebagai:",
+          correct: "Trauma fisika",
+          distractors: ["Trauma mekanik", "Trauma kimia", "Toksikologi forensik", "Asfiksia mekanik"],
+          part: "Traumatologi Forensik",
+          page: "Hal. 80",
+          hint: "Lihat kolom tengah pada tabel traumatologi forensik.",
+          okWhy: "Trauma fisika mencakup energi termal, listrik, barometrik, radiasi, dan akustik.",
+          badWhy: [
+            "Trauma mekanik mencakup kekerasan tumpul, tajam, dan senjata api.",
+            "Trauma kimia melibatkan asam kuat dan basa kuat.",
+            "Toksikologi forensik mengkaji farmakokinetik/toksikodinamik zat.",
+            "Asfiksia adalah mekanisme gangguan pertukaran gas."
+          ]
+        },
+        {
+          q: "Pada kasus dugaan kekerasan seksual, aspek yang wajib dievaluasi dalam pemeriksaan forensik meliputi:",
+          correct: "Usia/perkembangan, kompetensi mental, tanda persetubuhan/IMS, tanda kekerasan, dan toksikologi",
+          distractors: [
+            "Hanya pemeriksaan golongan darah orang tua",
+            "Penentuan motif pelaku berdasarkan pengakuan saksi",
+            "Pengukuran kadar alkohol udara ekspirasi saja",
+            "Pencatatan tinggi badan tanpa dokumentasi luka"
+          ],
+          part: "Kekerasan Seksual",
+          page: "Hal. 85",
+          hint: "Evaluasi bersifat komprehensif mencakup fisik, reproduksi, mental, dan toksikologi.",
+          okWhy: "Temuan medis harus mencakup kematangan seksual, kapasitas/dependensi, bukti biologis/IMS, trauma, dan zat pelemah.",
+          badWhy: [
+            "Pemeriksaan terbatas berisiko melewatkan bukti krusial.",
+            "Motif hukum bukan temuan medis objektif.",
+            "Zat sedatif/fasilitator kejahatan memerlukan pemeriksaan darah/urine.",
+            "Dokumentasi luka dan temuan objektif wajib dilakukan."
+          ]
+        },
+        {
+          q: "Empat unsur yang sering dikaji dalam analisis kematian/kecacatan akibat tindakan medis (malpraktik) adalah:",
+          correct: "Duty, dereliction of that duty, direct causation, dan damage",
+          distractors: [
+            "Diagnosis, prognosis, terapi, dan rehabilitasi",
+            "Autolisis, pembusukan, rigor, dan livor",
+            "Hashing, imaging, clustering, dan labeling",
+            "Awareness, knowledge, skills, dan negotiation"
+          ],
+          part: "Kematian/Kecacatan akibat Tindakan Medis",
+          page: "Hal. 90",
+          hint: "Lihat empat poin pada slide ke-22 materi peran forensik.",
+          okWhy: "Keempat unsur ini menguraikan kewajiban, pelanggaran kewajiban, hubungan sebab-akibat langsung, dan kerugian.",
+          badWhy: [
+            "Itu adalah alur manajemen klinis umum.",
+            "Itu adalah perubahan postmortem.",
+            "Itu adalah istilah teknis komputasi/forensik digital.",
+            "Itu adalah kerangka konseling lintas budaya."
+          ]
+        },
+        {
+          q: "Pengecualian persetujuan keluarga pada pemeriksaan jenazah menurut Pasal 472 PP No. 28/2024 dan Pasal 50 KUHAP berlaku terutama pada:",
+          correct: "Dugaan tindak pidana / kepentingan peradilan",
+          distractors: [
+            "Permintaan asuransi jiwa keluarga",
+            "Keinginan pemindahan makam karena alasan estetika",
+            "Kepentingan publikasi ilmiah tanpa anonimisasi",
+            "Permintaan pengurangan biaya perawatan rumah sakit"
+          ],
+          part: "Informed Consent & Pemeriksaan Jenazah",
+          page: "Hal. 93–94",
+          hint: "Bandingkan otopsi forensik (pro justitia) dengan bedah mayat klinis (Pasal 477).",
+          okWhy: "Dalam dugaan tindak pidana, penyidik memiliki kewenangan prosedural dengan tetap memberitahu/menerangkan kepada keluarga.",
+          badWhy: [
+            "Kepentingan asuransi tidak menghapus hak persetujuan keluarga.",
+            "Alasan estetika bukan dasar otopsi wajib.",
+            "Publikasi ilmiah tunduk pada etika dan anonimisasi.",
+            "Isu biaya tidak menentukan kewenangan bedah mayat."
+          ]
+        },
+        {
+          q: "Ketentuan label jenazah menurut Pasal 49 (3) KUHAP mengharuskan:",
+          correct: "Label yang dilak dan diberi cap jabatan serta memuat identitas mayat",
+          distractors: [
+            "Penulisan diagnosis akhir pelaku pada kartu nama",
+            "Pelepasan identitas agar tidak memengaruhi penyidikan",
+            "Penyimpanan label terpisah tanpa keterkaitan tubuh",
+            "Penggunaan bahasa slang agar mudah diingat petugas"
+          ],
+          part: "Label Jenazah & Berita Acara",
+          page: "Hal. 96–97",
+          hint: "Menjaga penghormatan jenazah sekaligus keutuhan identitas/chain of custody.",
+          okWhy: "Pelabelan tersegel cap jabatan mencegah tertukarnya jenazah dan menjaga integritas rantai kustodi.",
+          badWhy: [
+            "Label memuat identitas, bukan vonis atau diagnosis pelaku.",
+            "Identitas wajib terjaga untuk kepastian hukum dan keluarga.",
+            "Keterkaitan label dengan tubuh mencegah kesalahan identifikasi.",
+            "Dokumentasi resmi harus baku dan dapat dipertanggungjawabkan."
+          ]
+        },
+        {
+          q: "Dalam format Visum et Repertum, bagian 'Pemberitaan' dan 'Kesimpulan' dibedakan secara tegas karena:",
+          correct: "Pemberitaan berisi hasil objektif medis apa adanya; kesimpulan berisi interpretasi/pendapat subjektif medis berbasis bukti",
+          distractors: [
+            "Pemberitaan berisi pasal pidana; kesimpulan berisi salinan KTP",
+            "Pemberitaan boleh memuat rumor saksi; kesimpulan boleh tanpa dasar medis",
+            "Keduanya sama persis sehingga salah satu boleh dikosongkan",
+            "Pemberitaan hanya ditulis oleh penyidik; kesimpulan oleh hakim"
+          ],
+          part: "Format VeR & Dokumentasi",
+          page: "Hal. 98–101",
+          hint: "Objektif-faktual vs interpretatif-profesional.",
+          okWhy: "Pemisahan ini menjaga transparansi pembuktian agar hakim dapat menilai dasar ilmiah dari setiap kesimpulan.",
+          badWhy: [
+            "Kualifikasi hukum bukan isi VeR.",
+            "Rumor dan opini tanpa bukti merusak validitas ilmiah.",
+            "Kedua bagian memiliki fungsi hukum dan ilmiah yang berbeda.",
+            "Seluruh isi VeR disusun oleh dokter pemeriksa atas SPV resmi."
+          ]
+        }
+      ],
+      Psikiatri: [
+        {
+          q: "Prinsip dasar kesehatan jiwa dan gangguan jiwa dalam psikiatri forensik yang paling tepat adalah:",
+          correct: "Gangguan jiwa tidak otomatis berarti tidak cakap atau berbahaya",
+          distractors: [
+            "Setiap diagnosis gangguan jiwa otomatis mencabut hak perdata",
+            "Gangguan jiwa selalu menghilangkan pertanggungjawaban pidana penuh",
+            "Kapasitas keputusan medis dinilai dari kepatuhan pasien pada dokter",
+            "Fungsi mental bersifat statis dan tidak dipengaruhi lingkungan"
+          ],
+          part: "Konsep Dasar Kesehatan Jiwa & Kapasitas",
+          page: "Hal. 118, 123",
+          hint: "Kapasitas bersifat spesifik untuk keputusan dan waktu tertentu.",
+          okWhy: "Penilaian fungsi dan kapasitas harus individual; label diagnosis saja tidak menentukan status hukum atau bahaya.",
+          badWhy: [
+            "Pencabutan hak/pengampuan memerlukan asesmen fungsional dan penetapan hukum.",
+            "Pertanggungjawaban pidana menilai kondisi mental saat tindak pidana terjadi.",
+            "Kapasitas menilai kemampuan memahami, mengapresiasi, menalar, dan memilih.",
+            "Fungsi mental berubah seiring faktor biologis, psikologis, dan sosial."
+          ]
+        },
+        {
+          q: "Empat kemampuan yang dinilai dalam kapasitas pengambilan keputusan medis (Barstow et al., 2018) adalah:",
+          correct: "Understanding, appreciation, reasoning, dan communicating a choice",
+          distractors: [
+            "Orientasi, halusinasi, waham, dan tilikan",
+            "Duty, dereliction, causation, dan damage",
+            "Disease, illness, sickness, dan CAM",
+            "Chain of custody, hashing, auditing, dan licensing"
+          ],
+          part: "Kapasitas Pengambilan Keputusan",
+          page: "Hal. 123",
+          hint: "Empat pilar fungsional spesifik pada keputusan medis tertentu.",
+          okWhy: "Pasien harus memahami informasi, mengapresiasi dampaknya pada diri sendiri, menalar pilihan, dan menyampaikannya.",
+          badWhy: [
+            "Itu adalah komponen pemeriksaan status mental (MSE).",
+            "Itu adalah unsur analisis malpraktik.",
+            "Itu adalah konsep antropologi kesehatan.",
+            "Itu adalah terminologi forensik digital/evidensial."
+          ]
+        },
+        {
+          q: "Perbedaan utama antara Treating Psychiatrist dan Assessing Psychiatrist di persidangan adalah:",
+          correct: "Treating berorientasi kepentingan terapeutik & saksi fakta; Assessing evaluator non-terapeutik & saksi ahli",
+          distractors: [
+            "Treating tidak memiliki kewajiban kerahasiaan; Assessing bebas membuka seluruh data",
+            "Treating selalu menjadi saksi ahli; Assessing tidak pernah menyusun laporan",
+            "Kedua peran identik sehingga tidak ada batas kerahasiaan yang berbeda",
+            "Assessing wajib memberikan psikoterapi rutin kepada terdakwa selama sidang"
+          ],
+          part: "Peran Besar Psikiater & Etika Psikiatri Forensik",
+          page: "Hal. 121, 129–130",
+          hint: "Hubungan terapeutik vs hubungan evaluator-evaluee.",
+          okWhy: "Perbedaan peran menentukan batas kerahasiaan, imparsialitas, produk dokumen, dan posisi pembuktian.",
+          badWhy: [
+            "Keduanya memiliki batas kerahasiaan yang diatur hukum, bukan pembukaan bebas.",
+            "Assessing justru menghasilkan laporan forensik dan bersaksi sebagai ahli.",
+            "Konflik peran dapat mencederai objektivitas dan kepercayaan.",
+            "Terapi dan evaluasi forensik sebaiknya dipisahkan secara etis."
+          ]
+        },
+        {
+          q: "Menurut UU No. 1 Tahun 2023 tentang KUHP (Pasal 38–39), perbedaan penanganan disabilitas mental/intelektual saat tindak pidana adalah:",
+          correct: "Pasal 38: pidana dapat dikurangi/tindakan; Pasal 39: psikotik akut/disabilitas berat tidak dipidana namun dapat dikenai tindakan",
+          distractors: [
+            "Pasal 38: hukuman mati wajib; Pasal 39: bebas tanpa pengawasan sama sekali",
+            "Pasal 38: hanya berlaku untuk perkara perdata; Pasal 39: untuk sengketa PTUN",
+            "Keduanya menghapus seluruh tindakan medis dan perlindungan publik",
+            "Penentuan pasal dilakukan otomatis oleh dokter tanpa pengadilan"
+          ],
+          part: "Dasar Hukum Psikiatri Forensik di Indonesia",
+          page: "Hal. 124–125",
+          hint: "Dokter memberi pendapat medis; pengadilan menetapkan kesimpulan hukum.",
+          okWhy: "KUHP baru membedakan gradasi kondisi mental dan memungkinkan pengenaan tindakan demi keselamatan dan terapi.",
+          badWhy: [
+            "Ketentuan tersebut tidak mewajibkan pidana mati maupun melepas tanpa tindakan.",
+            "Pasal 38–39 berada pada rezim pidana, bukan perdata/PTUN.",
+            "Tindakan rehabilitasi/perlindungan tetap relevan.",
+            "Kesimpulan hukum akhir merupakan kewenangan pengadilan."
+          ]
+        },
+        {
+          q: "Pada Kasus Etik 1 (diminta menjadi ahli untuk terdakwa korupsi yang dulu pernah memecat dokter), sikap paling etis adalah:",
+          correct: "Mengungkapkan konflik kepentingan, mempertimbangkan mengundurkan diri, dan menjaga objektivitas ketat bila tetap",
+          distractors: [
+            "Menerima tanpa mengungkap riwayat pemecatan demi membalas dendam",
+            "Menolak sidang secara publik dengan menyebut terdakwa pasti berbohong",
+            "Mengubah hasil MSE agar terdakwa dinyatakan cakap penuh",
+            "Membuka seluruh rahasia keluarga terdakwa ke media"
+          ],
+          part: "Kasus Etik 1 – Konflik Kepentingan",
+          page: "Hal. 131–132",
+          hint: "Transparansi konflik kepentingan dan perlindungan imparsialitas.",
+          okWhy: "Pengungkapan dan/atau pengunduran diri mencegah bias personal merusak keadilan proses hukum.",
+          badWhy: [
+            "Motif balas dendam menghancurkan imparsialitas ahli.",
+            "Menghakimi kebohongan di luar koridor ilmiah melanggar etika.",
+            "Memanipulasi temuan adalah pelanggaran berat integritas.",
+            "Pembukaan rahasia di luar hukum melanggar etika dan privasi."
+          ]
+        },
+        {
+          q: "Pada Kasus Etik 2 (Ny. A, 76 tahun dengan demensia yang masih cakap mengatur hidup dan keuangan), saran psikiater untuk tidak mengampu mencerminkan prinsip:",
+          correct: "Autonomy, beneficence/non-maleficence, dan justice",
+          distractors: [
+            "Paternalisme mutlak dan penghapusan hak perdata lansia",
+            "Chain of custody dan hashing bukti elektronik",
+            "Explanatory model Kleinman untuk pengobatan herbal",
+            "Environmental stewardship atas limbah radiasi"
+          ],
+          part: "Kasus Etik 2 – Pengampuan Ny. A",
+          page: "Hal. 133–134",
+          hint: "Mencegah penyalahgunaan pengampuan yang merugikan hak individu.",
+          okWhy: "Menghargai sisa kapasitas fungsional melindungi otonomi dan mencegah kerugian hukum yang tidak proporsional.",
+          badWhy: [
+            "Pengampuan berlebihan justru merugikan hak lansia yang masih cakap.",
+            "Bukan isu forensik digital.",
+            "Bukan isu CAM/antropologi kesehatan.",
+            "Bukan isu ekologi teknologi."
+          ]
+        },
+        {
+          q: "Pada Kasus Etik 3 (tekanan menyelesaikan pemeriksaan psikiatri forensik dalam 3 hari saat data belum lengkap), tindakan yang tepat adalah:",
+          correct: "Menegaskan data belum cukup untuk opini sah, menjaga standar, serta mengutamakan justice dan non-maleficence",
+          distractors: [
+            "Membuat kesimpulan definitif agar tidak mengecewakan penyidik",
+            "Menyerahkan draf VeRP kosong untuk ditandatangani kemudian",
+            "Mengabaikan wawancara dan observasi demi memenuhi tenggat",
+            "Mengalihkan status menjadi treating psychiatrist secara diam-diam"
+          ],
+          part: "Kasus Etik 3 – Tekanan Waktu",
+          page: "Hal. 135–136",
+          hint: "Kualitas dan batas inferensi tidak boleh dikorbankan oleh tekanan eksternal.",
+          okWhy: "Opini forensik prematur berisiko menjerumuskan ke putusan tidak adil dan merugikan terperiksa.",
+          badWhy: [
+            "Opini tanpa dasar memadai melanggar standar profesi dan keadilan.",
+            "Dokumen pro justitia tidak boleh dibuat tidak akurat.",
+            "Pemeriksaan tidak lengkap menurunkan reliabilitas ilmiah.",
+            "Pencampuran peran memperburuk konflik etik."
+          ]
+        },
+        {
+          q: "Contoh kasus pada ranah PTUN (Pengadilan Tata Usaha Negara) dalam psikiatri forensik adalah:",
+          correct: "Penilaian kondisi jiwa pemegang jabatan/lisensi (ASN, siswa, pilot/lisensi) terkait pemecatan atau pencabutan",
+          distractors: [
+            "Penetapan hak asuh anak akibat perceraian",
+            "Pembuatan surat wasiat perdata",
+            "Penentuan derajat luka robek akibat senjata tajam",
+            "Pencatatan interval waktu kematian pada ICD-10"
+          ],
+          part: "Kasus Hukum: Perdata & PTUN",
+          page: "Hal. 127",
+          hint: "Fokus pada keputusan administratif/kepegawaian atau lisensi publik.",
+          okWhy: "PTUN menilai aspek administratif/jabatan publik yang berdampak pada status kepegawaian, pendidikan, atau lisensi.",
+          badWhy: [
+            "Hak asuh anak dan wasiat termasuk ranah perdata.",
+            "Derajat luka adalah traumatologi forensik pidana.",
+            "ICD-10 terkait klasifikasi mortalitas/morbiditas."
+          ]
+        },
+        {
+          q: "Dalam informed consent pemeriksaan psikiatri forensik, hal yang wajib dijelaskan kepada terperiksa adalah:",
+          correct: "Tujuan pemeriksaan, pihak peminta, peran pemeriksa, batas kerahasiaan, dan penerima laporan",
+          distractors: [
+            "Jaminan bahwa seluruh percakapan tidak akan pernah dibaca hakim",
+            "Strategi pembelaan hukum untuk memenangkan perkara",
+            "Tarif honorarium saksi ahli di pengadilan",
+            "Identitas pribadi seluruh saksi pelapor"
+          ],
+          part: "Informed Consent dan Batas Kerahasiaan Medis",
+          page: "Hal. 130",
+          hint: "Transparansi batas non-confidentiality sejak awal evaluasi.",
+          okWhy: "Terperiksa berhak mengetahui bahwa evaluasi forensik memiliki batas kerahasiaan sesuai dasar hukum.",
+          badWhy: [
+            "Laporan forensik memang ditujukan untuk kepentingan peradilan.",
+            "Ahli bukan penasihat hukum pihak.",
+            "Transparansi peran tidak mencakup negosiasi komersial dengan subjek.",
+            "Perlindungan saksi/rahasia perkara mengikuti hukum acara."
+          ]
+        },
+        {
+          q: "Kerentanan ODGJ/ODMK dalam sistem hukum sering diperberat oleh kondisi komorbid berikut, KECUALI:",
+          correct: "Kapasitas pengambilan keputusan yang selalu hilang secara permanen",
+          distractors: [
+            "Serious mental illness (gangguan jiwa berat)",
+            "Substance use disorder (gangguan penggunaan zat)",
+            "Personality disorder (gangguan kepribadian)",
+            "Akses layanan kesehatan jiwa yang terbatas"
+          ],
+          part: "Kerentanan ODGJ/ODMK",
+          page: "Hal. 122, 137",
+          hint: "Cari pernyataan yang bertentangan dengan prinsip penilaian kapasitas.",
+          okWhy: "Kapasitas tidak selalu hilang permanen; ODGJ tetap memerlukan evaluasi fungsional dan akses layanan yang adil.",
+          badWhy: [
+            "Gangguan jiwa berat meningkatkan risiko kontak dengan sistem hukum.",
+            "Komorbiditas zat memperumit perilaku dan penilaian risiko.",
+            "Gangguan kepribadian sering muncul pada konteks forensik.",
+            "Keterbatasan akses memperburuk luaran hukum dan klinis."
+          ]
+        }
+      ],
+      VeRSKM: [
+        {
+          q: "Pada kasus somasi perusahaan karena surat keterangan sakit tidak benar, dasar hukum dan etik yang dilanggar adalah:",
+          correct: "Pasal 395–396 KUHP dan KODEKI Pasal 7",
+          distractors: [
+            "Pasal 477 PP No. 28/2024 dan ICD-10",
+            "Pasal 1033 PP No. 28/2024 dan SNI ISO/IEC 17025",
+            "Pasal 235 KUHAP dan DSM-5-TR",
+            "Pasal 38 KUHP dan Permenkes No. 77/2015"
+          ],
+          part: "Kasus Somasi, Dasar Hukum & KODEKI",
+          page: "Hal. 141–146",
+          hint: "Kewajiban memeriksa sendiri kebenaran sebelum menerbitkan surat keterangan.",
+          okWhy: "KODEKI Pasal 7 mewajibkan kebenaran yang diperiksa sendiri; surat palsu/tidak benar berkonsekuensi pidana Pasal 395–396 KUHP.",
+          badWhy: [
+            "Pasal 477 PP 28/2024 mengatur bedah mayat klinis.",
+            "Pasal 1033 PP 28/2024 dan ISO/IEC 17025 berkaitan dengan genetik/lab.",
+            "Pasal 235 KUHAP mengatur jenis alat bukti.",
+            "Pasal 38 KUHP dan Permenkes 77/2015 terkait psikiatri forensik."
+          ]
+        },
+        {
+          q: "Menurut Pasal 49 KUHAP, perbedaan keterangan yang diberikan ahli kedokteran forensik dan dokter bukan ahli adalah:",
+          correct: "Ahli forensik memberi Keterangan Ahli; dokter bukan ahli memberi keterangan (dengan tetap tunduk kewajiban keadilan)",
+          distractors: [
+            "Dokter bukan ahli dilarang memberikan keterangan di bawah sumpah",
+            "Keterangan dokter umum memiliki kekuatan hukum lebih tinggi dari ahli",
+            "Keduanya tidak memerlukan permintaan tertulis dari penyidik",
+            "Hanya dokter spesialis bedah yang dapat membuat VeR"
+          ],
+          part: "Dasar Hukum (Pasal 49 & 229 KUHAP)",
+          page: "Hal. 143",
+          hint: "Perhatikan pembedaan terminologi pada ayat (1) Pasal 49 KUHAP.",
+          okWhy: "Materi membedakan istilah Keterangan Ahli dan keterangan pada Pasal 49 (1) KUHAP.",
+          badWhy: [
+            "Kewajiban memberi keterangan demi keadilan berlaku luas sesuai ketentuan.",
+            "Bobot pembuktian dinilai oleh pengadilan berdasarkan kompetensi dan relevansi.",
+            "Permintaan tertulis penyidik tetap menjadi syarat prosedural VeR.",
+            "Kewenangan pemeriksaan mengikuti kompetensi dan penugasan institusi."
+          ]
+        },
+        {
+          q: "Prinsip penulisan Visum et Repertum yang wajib dipenuhi pada materi adalah:",
+          correct: "Bahasa Indonesia baku non-medis, tanpa singkatan/istilah asing, tutup garis tiap paragraf, paraf tiap halaman, TTD+stempel",
+          distractors: [
+            "Bahasa Inggris/Latin agar autentik, penuh singkatan rekam medis, tanpa paraf",
+            "Ditutup hanya dengan tanda tangan pasien tanpa stempel instansi",
+            "Boleh memuat interpretasi opini pada bagian pemberitaan",
+            "Diserahkan langsung ke keluarga korban sebagai bukti kepemilikan"
+          ],
+          part: "Prinsip Penulisan VeR & Prosedur",
+          page: "Hal. 150–152",
+          hint: "Ingat ciri khas fisik VeR: garis penutup tiap akhir paragraf dan arsip 20 tahun.",
+          okWhy: "Aturan penulisan mencegah pemalsuan/penyisipan teks dan memastikan keterbacaan bagi non-medis.",
+          badWhy: [
+            "Istilah asing/singkatan menyulitkan pemahaman hakim dan para pihak.",
+            "VeR bukan dokumen persetujuan pasien, melainkan keterangan pro justitia.",
+            "Temuan objektif dan kesimpulan harus terpisah.",
+            "VeR bersifat rahasia dan hanya diserahkan kepada penyidik/pengadilan."
+          ]
+        },
+        {
+          q: "Arti frasa 'Pro Justitia' pada kepala Visum et Repertum adalah:",
+          correct: "Demi hukum / untuk hukum atau undang-undang",
+          distractors: [
+            "Untuk kepentingan asuransi komersial",
+            "Sebagai rujukan rawat jalan lanjutan",
+            "Dokumen publik untuk siaran pers",
+            "Salinan bebas bagi seluruh saksi"
+          ],
+          part: "Format VeR & Pro Justitia",
+          page: "Hal. 152–153",
+          hint: "Menandai tindakan hukum yang sah dan mengikat dalam peradilan.",
+          okWhy: "Pro Justitia menegaskan bahwa dokumen dibuat demi penegakan hukum dan peradilan.",
+          badWhy: [
+            "Asuransi menggunakan surat keterangan medis atas dasar persetujuan/ketentuan.",
+            "Rujukan klinis bukan fungsi VeR.",
+            "VeR bersifat rahasia, bukan dokumen publik.",
+            "Penasihat hukum meminta salinan melalui penyidik/pengadilan."
+          ]
+        },
+        {
+          q: "Pada Sertifikat Kematian berbasis ICD-10 (Frame A), baris 1(a) dan chain of events pada Part 1 digunakan untuk mencatat:",
+          correct: "Penyebab langsung kematian (1a) hingga underlying cause beserta interval waktu onset-kematian",
+          distractors: [
+            "Nomor rekening keluarga dan nama perusahaan asuransi",
+            "Pendapat subjektif dokter tentang niat pelaku tindak pidana",
+            "Daftar seluruh obat yang pernah diminum sejak masa kanak-kanak",
+            "Jadwal pemakaman dan biaya peti jenazah"
+          ],
+          part: "Pentingnya Informasi Penyebab Kematian & Sertifikat Kematian",
+          page: "Hal. 158–161",
+          hint: "Urutan kausalitas terbalik dari akibat langsung ke akar penyebab.",
+          okWhy: "Part 1 menyusun rantai kejadian kausal yang memicu kematian, sedangkan Part 2 mencatat kondisi penyerta yang tidak berhubungan langsung.",
+          badWhy: [
+            "Data finansial/administratif bukan isi rantai kausal mortalitas.",
+            "Unsur niat pidana bukan ranah sertifikat kematian.",
+            "Hanya kondisi yang relevan secara kausal/kontributif yang dicatat.",
+            "Logistik pemakaman di luar Frame A ICD-10."
+          ]
+        },
+        {
+          q: "Jika pasien/keluarga meminta informasi medis terkait kasus hukum, tindakan yang paling tepat menurut ketentuan VeR adalah:",
+          correct: "Menyerahkan VeR hanya ke penyidik/pengadilan; untuk hak informasi pasien berikan surat keterangan medis sesuai aturan",
+          distractors: [
+            "Memberikan naskah asli VeR kepada keluarga agar dibawa ke polisi",
+            "Menolak seluruh permintaan informasi termasuk surat keterangan medis sah",
+            "Mengirimkan file VeR melalui pesan publik agar transparan",
+            "Mengubah isi VeR menjadi surat sakit biasa"
+          ],
+          part: "Prosedur dan Ketentuan VeR",
+          page: "Hal. 150",
+          hint: "Bedakan kerahasiaan VeR dengan hak informasi medis pasien.",
+          okWhy: "Kerahasiaan VeR terjaga dengan penyerahan eksklusif ke penyidik/pengadilan, sementara hak pasien dipenuhi lewat mekanisme yang sah.",
+          badWhy: [
+            "Penyerahan VeR ke keluarga melanggar sifat rahasia pro justitia.",
+            "Hak informasi medis tetap diakui sesuai koridor hukum.",
+            "Kanal tidak aman merusak kerahasiaan dan integritas dokumen.",
+            "Manipulasi jenis dokumen melanggar etika dan hukum."
+          ]
+        },
+        {
+          q: "Dalam Penjelasan KODEKI Pasal 7, jika dokter perlu menuliskan diagnosis pada surat keterangan atau diminta memberi pendapat di luar kompetensinya, maka:",
+          correct: "Wajib ada persetujuan tertulis pasien (bila menulis diagnosis) dan melakukan konsultasi/rujukan bila di luar kompetensi",
+          distractors: [
+            "Diagnosis selalu ditulis tanpa izin dan kasus tetap ditangani sendiri",
+            "Dokter boleh mengomentari pasien sejawat lain tanpa memeriksa",
+            "Dokter bebas memberi keterangan sakit/sehat tersangka di media publik",
+            "Kejujuran boleh disesuaikan dengan permintaan instansi"
+          ],
+          part: "Keterangan dan Pendapat yang Valid (KODEKI Pasal 7)",
+          page: "Hal. 146",
+          hint: "Perhatikan batasan kompetensi, persetujuan, dan larangan publikasi media.",
+          okWhy: "KODEKI Pasal 7 menekankan independensi, kompetensi, persetujuan tertulis diagnosis, dan larangan komentar media atas dugaan pelaku.",
+          badWhy: [
+            "Menulis diagnosis tanpa persetujuan dan melampaui kompetensi melanggar etika.",
+            "Mengomentari pasien sejawat tanpa pemeriksaan dilarang.",
+            "Pernyataan media tentang dugaan pelaku dilarang.",
+            "Kebenaran fakta medis tidak dapat dikompromikan."
+          ]
+        },
+        {
+          q: "Masa penyimpanan arsip Visum et Repertum yang tercantum pada materi adalah:",
+          correct: "20 tahun",
+          distractors: ["1 tahun", "3 tahun", "5 tahun", "10 tahun"],
+          part: "Prosedur dan Ketentuan VeR",
+          page: "Hal. 150",
+          hint: "Ingat angka retensi arsip pada slide prosedur VeR.",
+          okWhy: "Materi menetapkan arsip VeR disimpan selama 20 tahun untuk kepentingan pembuktian dan audit lanjutan.",
+          badWhy: [
+            "Periode 1–10 tahun lebih singkat dari ketentuan arsip yang tercantum pada materi."
+          ]
+        },
+        {
+          q: "Pada Kesimpulan VeR Jenazah dan VeR Perlukaan, perbedaan fokus utamanya adalah:",
+          correct: "Jenazah: identifikasi, penyebab/mekanisme & perkiraan waktu mati; Perlukaan: identifikasi, penyebab & dampak perlukaan",
+          distractors: [
+            "Jenazah: hanya nomor SPV; Perlukaan: hanya tarif laboratorium",
+            "Jenazah: putusan pidana; Perlukaan: tuntutan ganti rugi perdata",
+            "Jenazah: tanpa dasar bukti; Perlukaan: berdasarkan asumsi saksi",
+            "Keduanya hanya berisi tanda tangan pemeriksa"
+          ],
+          part: "Kesimpulan VeR",
+          page: "Hal. 157",
+          hint: "Bandingkan dua kolom pada slide Kesimpulan VeR.",
+          okWhy: "Kesimpulan menjawab pertanyaan medikolegal spesifik sesuai subjek hidup atau mati berbasis bukti.",
+          badWhy: [
+            "Kesimpulan harus berbasis temuan medis objektif, bukan sekadar administrasi.",
+            "Kualifikasi hukum dan ganti rugi bukan wewenang dokter.",
+            "Asumsi non-medis tidak dapat menjadi kesimpulan VeR.",
+            "Narasi kesimpulan wajib menjelaskan keterkaitan temuan."
+          ]
+        },
+        {
+          q: "Penggunaan ICD-10 pada data penyebab kematian sangat penting untuk hal-hal berikut, KECUALI:",
+          correct: "Menggantikan kebutuhan pemeriksaan jenazah pada kasus kematian tidak wajar",
+          distractors: [
+            "Menyediakan data epidemiologi dan pencegahan",
+            "Mendukung pengelolaan pelayanan kesehatan",
+            "Memungkinkan perbandingan kesehatan antarpopulasi",
+            "Menyeragamkan pelaporan mortalitas yang lengkap dan tepat"
+          ],
+          part: "Pentingnya Informasi Penyebab Kematian",
+          page: "Hal. 158",
+          hint: "Klasifikasi statistik tidak menggantikan investigasi forensik.",
+          okWhy: "ICD-10 mendukung surveilans dan kebijakan kesehatan, bukan pengganti prosedur forensik pada kematian tidak wajar.",
+          badWhy: [
+            "Epidemiologi dan pencegahan adalah fungsi utama data mortalitas.",
+            "Perencanaan layanan kesehatan bergantung pada akurasi penyebab kematian.",
+            "Standar internasional memungkinkan komparabilitas lintas wilayah.",
+            "Kelengkapan data meningkatkan kualitas kebijakan."
+          ]
+        }
+      ]
+    };
+
+    const SCENARIOS = [
+      "Di poliklinik FKTP, ",
+      "Saat dinas jaga IGD, ",
+      "Dalam rapat komite etik rumah sakit, ",
+      "Pada kasus konsultasi medikolegal, ",
+      "Dalam sidang evaluasi kasus klinis, ",
+      "Saat audit mutu layanan primer, ",
+      "Pada sesi pembekalan koasistensi, ",
+      "Dalam diskusi multidisiplin forensik, ",
+      "Saat menelaah berkas rujukan, ",
+      "Dalam praktik kedokteran keluarga, "
+    ];
+
+    function build100Questions() {
+      const order = [
+        { topic: "Budaya", count: 15 },
+        { topic: "Enhancement", count: 14 },
+        { topic: "ForensikHukum", count: 14 },
+        { topic: "Epistemik", count: 14 },
+        { topic: "PeranForensik", count: 15 },
+        { topic: "Psikiatri", count: 14 },
+        { topic: "VeRSKM", count: 14 }
+      ];
+      const questions = [];
+      let id = 1;
+
+      for (const grp of order) {
+        const list = TEMPLATES[grp.topic];
+        for (let i = 0; i < grp.count; i++) {
+          const tpl = list[i % list.length];
+          const isVariant = i >= list.length;
+          const prefix = isVariant ? SCENARIOS[(id + i) % SCENARIOS.length] : "";
+          const qText = isVariant
+            ? `${prefix}${tpl.q.charAt(0).toLowerCase()}${tpl.q.slice(1)}`
+            : tpl.q;
+
+          // Rotate correct answer position deterministically across A-E
+          const correctIdx = (id * 3 + i) % 5;
+          const allFive = [tpl.correct, ...tpl.distractors];
+          const options = new Array(5);
+          options[correctIdx] = { text: tpl.correct, isCorrect: true, reason: tpl.okWhy };
+
+          let dPtr = 0;
+          for (let k = 0; k < 5; k++) {
+            if (k === correctIdx) continue;
+            options[k] = {
+              text: tpl.distractors[dPtr],
+              isCorrect: false,
+              reason: tpl.badWhy[dPtr] || "Kurang tepat dibandingkan prinsip utama pada materi."
+            };
+            dPtr++;
+          }
+
+          questions.push({
+            id,
+            topic: grp.topic,
+            part: tpl.part,
+            page: tpl.page,
+            question: qText,
+            hint: tpl.hint,
+            correctIdx,
+            options
+          });
+          id++;
+        }
+      }
+      return questions;
+    }
+
+    const QUESTIONS = build100Questions();
+    const STORAGE_KEY = "uas_mkdu_bioetik_100_v1";
+
+    let state = {
+      answers: {}, // id -> selectedIdx
+      revealed: {}, // id -> boolean
+      hints: {}, // id -> boolean
+      page: 1,
+      topic: "ALL",
+      mode: "paged",
+      search: "",
+      activeId: 1
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && saved.answers) state = { ...state, ...saved };
+    } catch (_) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function getFilteredQuestions() {
+      const term = state.search.trim().toLowerCase();
+      return QUESTIONS.filter((q) => {
+        if (state.topic !== "ALL" && q.topic !== state.topic) return false;
+        if (state.mode === "wrong") {
+          const ans = state.answers[q.id];
+          if (ans !== undefined && ans === q.correctIdx) return false;
+        }
+        if (term) {
+          const meta = TOPIC_META[q.topic];
+          const hay = `${q.question} ${q.part} ${meta.label} ${meta.ppt} ${q.options.map(o => o.text).join(" ")}`.toLowerCase();
+          if (!hay.includes(term)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateStats() {
+      const total = QUESTIONS.length;
+      const answeredIds = Object.keys(state.answers);
+      const answered = answeredIds.length;
+      let score = 0;
+      for (const k of answeredIds) {
+        const q = QUESTIONS.find((item) => item.id === Number(k));
+        if (q && state.answers[k] === q.correctIdx) score++;
+      }
+      const acc = answered > 0 ? Math.round((score / answered) * 100) : 0;
+      const pct = Math.round((answered / total) * 100);
+
+      document.getElementById("statScore").textContent = `Skor: ${score} / ${total}`;
+      document.getElementById("statAnswered").textContent = `Dijawab: ${answered} / ${total}`;
+      document.getElementById("statAcc").textContent = `Akurasi: ${acc}%`;
+      document.getElementById("progressLabel").textContent = `Progress pengerjaan: ${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function renderNav(filtered) {
+      const nav = document.getElementById("qNav");
+      nav.innerHTML = filtered.map((q) => {
+        const ans = state.answers[q.id];
+        let cls = "q-dot";
+        if (ans !== undefined) cls += ans === q.correctIdx ? " answered-ok" : " answered-bad";
+        if (q.id === state.activeId) cls += " active";
+        return `<button class="${cls}" data-goto="${q.id}" title="Soal ${q.id} (${TOPIC_META[q.topic].label})">${q.id}</button>`;
+      }).join("");
+
+      nav.querySelectorAll("[data-goto]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = Number(btn.dataset.goto);
+          state.activeId = targetId;
+          const idx = filtered.findIndex((q) => q.id === targetId);
+          if (state.mode === "paged" && idx >= 0) {
+            state.page = Math.floor(idx / 10) + 1;
+          }
+          saveState();
+          render();
+          const el = document.getElementById(`q-card-${targetId}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+    }
+
+    function render() {
+      updateStats();
+      const filtered = getFilteredQuestions();
+      const perPage = 10;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (state.page > totalPages) state.page = totalPages;
+
+      const slice = state.mode === "all"
+        ? filtered
+        : filtered.slice((state.page - 1) * perPage, state.page * perPage);
+
+      renderNav(filtered);
+
+      document.getElementById("pageLabel").textContent =
+        state.mode === "all" ? `Menampilkan semua ${filtered.length} soal` : `Halaman ${state.page} dari ${totalPages}`;
+      document.getElementById("pagerInfo").textContent =
+        `${filtered.length} soal sesuai filter`;
+      document.getElementById("prevPageBtn").disabled = state.mode === "all" || state.page <= 1;
+      document.getElementById("nextPageBtn").disabled = state.mode === "all" || state.page >= totalPages;
+      document.getElementById("pagerBar").style.display = state.mode === "all" ? "none" : "flex";
+
+      const container = document.getElementById("quizContainer");
+      if (slice.length === 0) {
+        container.innerHTML = `<div class="question-card"><p class="q-text">Tidak ada soal yang cocok dengan filter saat ini.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = slice.map((q) => {
+        const meta = TOPIC_META[q.topic];
+        const userAns = state.answers[q.id];
+        const isAnswered = userAns !== undefined;
+        const showReason = Boolean(state.revealed[q.id]) || isAnswered;
+        const showHint = Boolean(state.hints[q.id]);
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = "opt-btn";
+          if (isAnswered) {
+            if (idx === q.correctIdx) cls += " correct";
+            else if (idx === userAns) cls += " incorrect";
+          }
+          return `
+            <button class="${cls}" data-qid="${q.id}" data-idx="${idx}">
+              <span class="opt-key">${KEYS[idx]}</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        }).join("");
+
+        const reasonItems = q.options.map((opt, idx) => {
+          const isOk = idx === q.correctIdx;
+          const tag = isOk ? "BENAR" : "SALAH";
+          return `
+            <div class="opt-reason ${isOk ? "is-ok" : "is-no"}">
+              <strong>Opsi ${KEYS[idx]} [${tag}]:</strong> ${opt.reason}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="question-card" id="q-card-${q.id}">
+            <div class="q-meta">
+              <span class="badge">Soal #${q.id} • ${meta.label}</span>
+              <span class="badge badge-src">${meta.ppt} — ${q.part} (${q.page})</span>
+            </div>
+            <p class="q-text">${q.question}</p>
+            <div class="options">${optsHtml}</div>
+            <div class="q-actions">
+              <button class="btn-outline" data-hint="${q.id}">${showHint ? "Sembunyikan Hint" : "Tampilkan Hint"}</button>
+              <button class="btn-outline" data-toggle-reason="${q.id}">${showReason ? "Sembunyikan Reasoning" : "Lihat Reasoning A–E"}</button>
+            </div>
+            <div class="hint-text ${showHint ? "show" : ""}">💡 <strong>Hint:</strong> ${q.hint}</div>
+            <div class="reasoning-box ${showReason ? "show" : ""}">
+              <h4>Clinical Reasoning (Opsi A–E)</h4>
+              ${reasonItems}
+              <div class="src-ref">Sumber: ${meta.ppt} | Bagian: ${q.part} | Halaman: ${q.page} (Gabungan ${meta.pages})</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.dataset.qid);
+          const idx = Number(btn.dataset.idx);
+          state.activeId = qid;
+          state.answers[qid] = idx;
+          state.revealed[qid] = true;
+          saveState();
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-hint]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.dataset.hint);
+          state.hints[qid] = !state.hints[qid];
+          saveState();
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-toggle-reason]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.dataset.toggleReason);
+          state.revealed[qid] = !state.revealed[qid];
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.getElementById("topicFilter").addEventListener("change", (e) => {
+      state.topic = e.target.value;
+      state.page = 1;
+      saveState();
+      render();
+    });
+    document.getElementById("viewMode").addEventListener("change", (e) => {
+      state.mode = e.target.value;
+      state.page = 1;
+      saveState();
+      render();
+    });
+    document.getElementById("searchBox").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      state.page = 1;
+      render();
+    });
+    document.getElementById("prevPageBtn").addEventListener("click", () => {
+      if (state.page > 1) { state.page--; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+    document.getElementById("nextPageBtn").addEventListener("click", () => {
+      state.page++; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("revealAllBtn").addEventListener("click", () => {
+      for (const q of QUESTIONS) state.revealed[q.id] = true;
+      saveState();
+      render();
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Reset semua jawaban dan reasoning yang tersimpan?")) return;
+      state.answers = {};
+      state.revealed = {};
+      state.hints = {};
+      state.page = 1;
+      document.getElementById("summaryBox").classList.remove("show");
+      saveState();
+      render();
+    });
+    document.getElementById("finishBtn").addEventListener("click", () => {
+      const byTopic = {};
+      for (const k of Object.keys(TOPIC_META)) byTopic[k] = { right: 0, total: 0 };
+      let totalRight = 0;
+      for (const q of QUESTIONS) {
+        byTopic[q.topic].total++;
+        if (state.answers[q.id] === q.correctIdx) {
+          byTopic[q.topic].right++;
+          totalRight++;
+        }
+      }
+      const rows = Object.keys(TOPIC_META).map((k) => {
+        const d = byTopic[k];
+        const pct = Math.round((d.right / d.total) * 100);
+        return `<li><strong>${TOPIC_META[k].label}:</strong> ${d.right}/${d.total} (${pct}%)</li>`;
+      }).join("");
+      const box = document.getElementById("summaryBox");
+      box.innerHTML = `
+        <h3 style="margin:0 0 8px;color:var(--primary-dark);">Rekapitulasi Simulasi UAS MKDU Bioetik</h3>
+        <p style="margin:0 0 10px;">Total Skor: <strong>${totalRight} / 100</strong> (${totalRight}%)</p>
+        <ul style="margin:0 0 12px;padding-left:20px;">${rows}</ul>
+        <button class="btn-outline" onclick="document.getElementById('summaryBox').classList.remove('show')">Tutup Rekap</button>
+      `;
+      box.classList.add("show");
+      box.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Sync controls with loaded state
+    document.getElementById("topicFilter").value = state.topic;
+    document.getElementById("viewMode").value = state.mode;
+    document.getElementById("searchBox").value = state.search;
+    render();
+  </script>
+</body>
+</html>
